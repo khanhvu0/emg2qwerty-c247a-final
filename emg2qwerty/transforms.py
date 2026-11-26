@@ -170,6 +170,8 @@ class LogSpectrogram:
 
     n_fft: int = 64
     hop_length: int = 16
+    freq_bands: str = "full"
+    sample_rate: int = 2000
 
     def __post_init__(self) -> None:
         self.spectrogram = torchaudio.transforms.Spectrogram(
@@ -181,12 +183,40 @@ class LogSpectrogram:
             # as to be more faithful to real-time/streaming execution.
             center=False,
         )
+        assert self.freq_bands in FREQ_BANDS_HZ, f"freq_bands: {list(FREQ_BANDS_HZ)}"
+        edges = FREQ_BANDS_HZ[self.freq_bands]
+        self.band_matrix = None
+        if edges is not None:
+            hz = torch.arange(self.n_fft // 2 + 1) * self.sample_rate / self.n_fft
+            self.band_matrix = torch.stack(
+                [((hz >= lo) & (hz < hi)).float() for lo, hi in edges]
+            )  # (bands, freq)
+            assert (self.band_matrix.sum(dim=1) > 0).all(), "empty frequency band"
 
     def __call__(self, tensor: torch.Tensor) -> torch.Tensor:
         x = tensor.movedim(0, -1)  # (T, ..., C) -> (..., C, T)
         spec = self.spectrogram(x)  # (..., C, freq, T)
+        if self.band_matrix is not None:
+            spec = torch.einsum("bf,...ft->...bt", self.band_matrix, spec)
         logspec = torch.log10(spec + 1e-6)  # (..., C, freq, T)
         return logspec.movedim(-1, 0)  # (T, ..., C, freq)
+
+
+# Frequency bands (Hz, [lo, hi)) that LogSpectrogram sums power over before the
+# log. "rsg6" is SplashNet's Reduced Spectral Granularity: 6 roughly
+# log-spaced bands that drop the DC bin. The last edge reaches past Nyquist so
+# the 1000 Hz bin is included.
+FREQ_BANDS_HZ: dict[str, list[tuple[float, float]] | None] = {
+    "full": None,
+    "rsg6": [
+        (31.25, 62.5),
+        (62.5, 125.0),
+        (125.0, 250.0),
+        (250.0, 375.0),
+        (375.0, 687.5),
+        (687.5, 1000.1),
+    ],
+}
 
 
 @dataclass
@@ -209,6 +239,15 @@ class SpecAugment:
         iid_freq_masks (int): Whether to apply different frequency masks to
             each band/channel (default: True)
         mask_value (float): Value to assign to the masked columns (default: 0.)
+        freq_mask_mode (str): "specaug" uses the frequency masks above.
+            "acm" replaces them with Aggressive Channel Masking from SplashNet
+            (https://arxiv.org/abs/2506.12356): with probability ``acm_prob``
+            the sample is masked, and then every (band, electrode) independently
+            gets k ~ U{0, 1, 2} masks of width w ~ U{0, ..., 2F - 1} clamped to
+            F, at a uniform start, across all time steps. F is the number of
+            frequency bins. One mask erases an electrode with probability 1/2.
+            (default: "specaug")
+        acm_prob (float): Probability that a sample gets ACM. (default: 2/3)
     """
 
     n_time_masks: int = 0
@@ -218,8 +257,11 @@ class SpecAugment:
     freq_mask_param: int = 0
     iid_freq_masks: bool = True
     mask_value: float = 0.0
+    freq_mask_mode: str = "specaug"
+    acm_prob: float = 2 / 3
 
     def __post_init__(self) -> None:
+        assert self.freq_mask_mode in {"specaug", "acm"}
         self.time_mask = torchaudio.transforms.TimeMasking(
             self.time_mask_param, iid_masks=self.iid_time_masks
         )
@@ -237,9 +279,31 @@ class SpecAugment:
             x = self.time_mask(x, mask_value=self.mask_value)
 
         # Frequency masks
-        n_f_masks = np.random.randint(self.n_freq_masks + 1)
-        for _ in range(n_f_masks):
-            x = self.freq_mask(x, mask_value=self.mask_value)
+        if self.freq_mask_mode == "acm":
+            if np.random.rand() < self.acm_prob:
+                mask = aggressive_channel_mask(x.shape[:-1])  # (..., C, freq)
+                x = x.masked_fill(torch.from_numpy(mask)[..., None], self.mask_value)
+        else:
+            n_f_masks = np.random.randint(self.n_freq_masks + 1)
+            for _ in range(n_f_masks):
+                x = self.freq_mask(x, mask_value=self.mask_value)
 
         # (..., C, freq, T) -> (T, ..., C, freq)
         return x.movedim(-1, 0)
+
+
+def aggressive_channel_mask(shape: Sequence[int], max_masks: int = 2) -> np.ndarray:
+    """Boolean mask of ``shape`` = (..., freq) for ACM; see ``SpecAugment``."""
+    *lead, F = shape
+    n_masks = np.random.randint(max_masks + 1, size=lead)
+    bins = np.arange(F)
+    mask = np.zeros(shape, dtype=bool)
+    for i in range(max_masks):
+        width = np.minimum(np.random.randint(2 * F, size=lead), F)
+        start = (np.random.rand(*lead) * (F - width + 1)).astype(int)
+        mask |= (
+            (bins >= start[..., None])
+            & (bins < (start + width)[..., None])
+            & (i < n_masks)[..., None]
+        )
+    return mask

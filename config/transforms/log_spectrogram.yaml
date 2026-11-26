@@ -17,6 +17,7 @@ logspec:
   _target_: emg2qwerty.transforms.LogSpectrogram
   n_fft: 64
   hop_length: 16  # Downsamples from 2kHz to 125Hz
+  freq_bands: full  # full (33 bins) | rsg6 (6 bands, also set module.in_features=96)
 
 specaug:
   _target_: emg2qwerty.transforms.SpecAugment
@@ -24,6 +25,8 @@ specaug:
   time_mask_param: 25  # Max 200ms per time mask for 125Hz spectrogram
   n_freq_masks: 2
   freq_mask_param: 4
+  freq_mask_mode: specaug  # specaug (baseline) | acm (replaces the freq masks above)
+  acm_prob: 0.6666666666666666
 
 transforms:
   train:
