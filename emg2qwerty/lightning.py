@@ -23,6 +23,7 @@ from emg2qwerty.data import LabelData, WindowedEMGDataset
 from emg2qwerty.metrics import CharacterErrorRates
 from emg2qwerty.modules import (
     MultiBandRotationInvariantMLP,
+    RollingTimeNorm,
     SpectrogramNorm,
     TDSConvEncoder,
 )
@@ -150,17 +151,28 @@ class TDSConvCTCModule(pl.LightningModule):
         optimizer: DictConfig,
         lr_scheduler: DictConfig,
         decoder: DictConfig,
+        norm: str = "batchnorm",
+        rtn_warmup: int = 125,
+        rtn_eps: float = 0.1,
     ) -> None:
         super().__init__()
         self.save_hyperparameters()
 
         num_features = self.NUM_BANDS * mlp_features[-1]
 
+        spec_norms = {
+            "batchnorm": lambda: SpectrogramNorm(
+                channels=self.NUM_BANDS * self.ELECTRODE_CHANNELS
+            ),
+            "rtn": lambda: RollingTimeNorm(warmup=rtn_warmup, eps=rtn_eps),
+        }
+        assert norm in spec_norms, f"norm must be one of {list(spec_norms)}"
+
         # Model
         # inputs: (T, N, bands=2, electrode_channels=16, freq)
         self.model = nn.Sequential(
             # (T, N, bands=2, C=16, freq)
-            SpectrogramNorm(channels=self.NUM_BANDS * self.ELECTRODE_CHANNELS),
+            spec_norms[norm](),
             # (T, N, bands=2, mlp_features[-1])
             MultiBandRotationInvariantMLP(
                 in_features=in_features,

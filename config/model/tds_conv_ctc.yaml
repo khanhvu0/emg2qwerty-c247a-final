@@ -5,6 +5,9 @@ module:
   mlp_features: [384]
   block_channels: [24, 24, 24, 24]
   kernel_width: 32  # Total temporal receptive field of 125 samples given 4 layers
+  norm: batchnorm  # batchnorm (SpectrogramNorm, baseline) | rtn (RollingTimeNorm)
+  rtn_warmup: 125  # RTN only: frames of pooled warm-up stats (~1 s at 125 Hz)
+  rtn_eps: 0.1  # RTN only: added to the variance, SplashNet's value
 
 datamodule:
   _target_: emg2qwerty.lightning.WindowedEMGDataModule

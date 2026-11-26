@@ -43,6 +43,51 @@ class SpectrogramNorm(nn.Module):
         return x.movedim(-1, 0)  # (T, N, bands=2, C=16, freq)
 
 
+class RollingTimeNorm(nn.Module):
+    """Causal per-feature z-score along time, as in SplashNet (Hadidi et al.,
+    https://arxiv.org/abs/2506.12356). Inputs are (T, N, ...) and every
+    (sample, band, electrode, freq) feature is normalized independently.
+
+    Frame ``t`` is normalized with the mean and variance of frames ``0..t``.
+    Frames before ``warmup`` instead share the stats of the first ``warmup``
+    frames, and a sequence shorter than ``warmup`` uses its own full stats.
+    No learned parameters and no batch statistics, so train and eval match.
+
+    Stats reset at the start of every input sequence, so the result depends
+    on how the data module windows each split.
+
+    Args:
+        warmup (int): Number of frames whose pooled stats normalize the
+            first ``warmup`` frames. 125 frames is ~1 s at 125 Hz. (default: 125)
+        eps (float): Added to the variance before the square root.
+            SplashNet's config uses 0.1. (default: 0.1)
+    """
+
+    def __init__(self, warmup: int = 125, eps: float = 0.1) -> None:
+        super().__init__()
+        assert warmup >= 1
+        self.warmup = warmup
+        self.eps = eps
+
+    def forward(self, inputs: torch.Tensor) -> torch.Tensor:
+        T = inputs.shape[0]
+        # float64 because test feeds whole sessions (~1e5 frames), where
+        # E[x^2] - E[x]^2 from float32 cumsums loses precision.
+        x = inputs.double()
+        t = torch.arange(1, T + 1, device=x.device, dtype=x.dtype)
+        t = t.view(T, *([1] * (x.dim() - 1)))
+        mean = x.cumsum(dim=0) / t
+        mean_sq = (x * x).cumsum(dim=0) / t
+
+        w = min(self.warmup, T)
+        mean[:w] = mean[w - 1]
+        mean_sq[:w] = mean_sq[w - 1]
+
+        var = (mean_sq - mean * mean).clamp_min(0.0)
+        out = (x - mean) / torch.sqrt(var + self.eps)
+        return out.to(inputs.dtype)
+
+
 class RotationInvariantMLP(nn.Module):
     """A `torch.nn.Module` that takes an input tensor of shape
     (T, N, electrode_channels, ...) corresponding to a single band, applies
