@@ -15,6 +15,39 @@ _Last updated 2/13/2025_
     - **Q: How do we update these configuration files?** A: Note the structure of YAML files include basic key-value pairs (i.e. ```<key>: <value>```) and hierarchical structure. So, for instance, if we wanted to update the ```mlp_features``` hyperparameter of the ```TDSConvCTCModule```, we would change the value at line 5 of ```config/model/tds_conv_ctc.yaml``` (under ```module```). _Read more details [here](https://pytorch-lightning.readthedocs.io/en/1.3.8/common/lightning_cli.html)._
     - **Q: Where do we configure data splitting?** A: Refer to ```config/user/single_user.yaml```. Be careful with your edits, so that you don't accidentally move the test data into your training set.
 
+## Our group's setup
+
+Shared settings for every run: subject 89335547 with the official splits, 40 epochs, seed 1501, greedy decoding. `config/base.yaml` defaults to 150 epochs, so always pass `trainer.max_epochs=40`.
+
+### Environment (GCP L4 VM, Ubuntu 22.04 Deep Learning image)
+
+```shell
+sudo apt-get install -y python3.10-venv python3.10-dev build-essential cmake tmux
+python3 -m venv ~/.venv && source ~/.venv/bin/activate
+pip install -r requirements.txt && pip install -e . && pip install matplotlib
+pytest -q emg2qwerty/tests
+```
+
+`python3.10-dev` is required: kenlm compiles a C++ extension, and `emg2qwerty.decoder` imports kenlm even for greedy decoding. Put the 18 session `.hdf5` files from the course Box folder in `data/`.
+
+### Part (b) options (SplashNet tricks)
+
+Each default reproduces the baseline.
+
+| Option | Values | What it does |
+|---|---|---|
+| `module.norm` | `batchnorm` (default), `rtn` | Rolling Time Normalization: causal per-feature z-score with a 125-frame warm-up, in place of BatchNorm |
+| `specaug.freq_mask_mode` | `specaug` (default), `acm` | Aggressive Channel Masking in place of SpecAugment's frequency masks. Time masks are kept |
+| `logspec.freq_bands` | `full` (default, 33 bins), `rsg6` | Reduced Spectral Granularity: power summed into 6 log-spaced bands, then log. Also pass `module.in_features=96` |
+
+Reproduce all part (b) runs, figures and tables (about 2 hours on one L4):
+
+```shell
+bash scripts/partb/run_all.sh
+```
+
+Results land in `results/partb/` (CSVs and figures). Checkpoints and logs stay in `logs/partb/`, which is gitignored.
+
 # emg2qwerty
 [ [`Paper`](https://arxiv.org/abs/2410.20081) ] [ [`Dataset`](https://fb-ctrl-oss.s3.amazonaws.com/emg2qwerty/emg2qwerty-data-2021-08.tar.gz) ] [ [`Blog`](https://ai.meta.com/blog/open-sourcing-surface-electromyography-datasets-neurips-2024/) ] [ [`BibTeX`](#citing-emg2qwerty) ]
 
