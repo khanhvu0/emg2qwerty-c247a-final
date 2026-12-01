@@ -22,6 +22,7 @@ from emg2qwerty.charset import charset
 from emg2qwerty.data import LabelData, WindowedEMGDataset
 from emg2qwerty.metrics import CharacterErrorRates
 from emg2qwerty.modules import (
+    CNNGRUEncoder,
     MultiBandRotationInvariantMLP,
     RollingTimeNorm,
     SpectrogramNorm,
@@ -154,6 +155,10 @@ class TDSConvCTCModule(pl.LightningModule):
         norm: str = "batchnorm",
         rtn_warmup: int = 125,
         rtn_eps: float = 0.1,
+        cnn_gru_hidden_size: int | None = None,
+        cnn_gru_channels: int = 768,
+        cnn_gru_kernel_size: int = 5,
+        cnn_gru_num_layers: int = 1,
     ) -> None:
         super().__init__()
         self.save_hyperparameters()
@@ -168,6 +173,24 @@ class TDSConvCTCModule(pl.LightningModule):
         }
         assert norm in spec_norms, f"norm must be one of {list(spec_norms)}"
 
+        # Select the temporal encoder.
+        if cnn_gru_hidden_size is None:
+            encoder = TDSConvEncoder(
+                num_features=num_features,
+                block_channels=block_channels,
+                kernel_width=kernel_width,
+            )
+            encoder_features = num_features
+        else:
+            encoder = CNNGRUEncoder(
+                num_features=num_features,
+                cnn_channels=cnn_gru_channels,
+                cnn_kernel_size=cnn_gru_kernel_size,
+                hidden_size=cnn_gru_hidden_size,
+                num_layers=cnn_gru_num_layers,
+            )
+            encoder_features = cnn_gru_hidden_size
+
         # Model
         # inputs: (T, N, bands=2, electrode_channels=16, freq)
         self.model = nn.Sequential(
@@ -181,13 +204,9 @@ class TDSConvCTCModule(pl.LightningModule):
             ),
             # (T, N, num_features)
             nn.Flatten(start_dim=2),
-            TDSConvEncoder(
-                num_features=num_features,
-                block_channels=block_channels,
-                kernel_width=kernel_width,
-            ),
+            encoder,
             # (T, N, num_classes)
-            nn.Linear(num_features, charset().num_classes),
+            nn.Linear(encoder_features, charset().num_classes),
             nn.LogSoftmax(dim=-1),
         )
 
