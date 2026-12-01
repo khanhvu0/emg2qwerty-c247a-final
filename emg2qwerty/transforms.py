@@ -11,6 +11,7 @@ from typing import Any, TypeVar
 import numpy as np
 import torch
 import torchaudio
+from scipy.signal import firwin, kaiserord, resample_poly
 
 
 TTransformIn = TypeVar("TTransformIn")
@@ -155,6 +156,58 @@ class TemporalAlignmentJitter:
 
 
 @dataclass
+class AntiAliasDownsample:
+    """Decimate a time-first CPU EMG tensor using a delay-compensated FIR."""
+
+    sample_rate: int
+    source_rate: int = 2000
+    passband_fraction: float = 0.8  # Fraction of target Nyquist
+    attenuation_db: float = 60.0
+
+    def __post_init__(self) -> None:
+        if (
+            not 0 < self.sample_rate < self.source_rate
+            or self.source_rate % self.sample_rate
+        ):
+            raise ValueError("sample_rate must be a positive integer divisor below source_rate")
+        if not 0 < self.passband_fraction < 1:
+            raise ValueError("passband_fraction must be between zero and one")
+
+        self.factor = self.source_rate // self.sample_rate
+        stopband_hz = self.sample_rate / 2
+        passband_hz = self.passband_fraction * stopband_hz
+        width = (stopband_hz - passband_hz) / (self.source_rate / 2)
+        # Kaiser order estimates can miss the target slightly at the band edge.
+        taps, beta = kaiserord(self.attenuation_db + 1.0, width)
+        self.kernel = firwin(
+            taps | 1,
+            (passband_hz + stopband_hz) / 2,
+            window=("kaiser", beta),
+            fs=self.source_rate,
+        )
+
+    def __call__(self, tensor: torch.Tensor) -> torch.Tensor:
+        length = len(tensor) // self.factor
+        if length == 0:
+            return tensor[:0]
+
+        # resample_poly centers the odd, symmetric FIR at each retained sample.
+        # Reflect only within this window, including at the session boundaries.
+        samples = tensor.numpy()
+        output = resample_poly(
+            samples,
+            up=1,
+            down=self.factor,
+            axis=0,
+            window=self.kernel.astype(samples.dtype, copy=False),
+            padtype="reflect",
+        )
+        # Match center=False STFT frame counts even for jittered or clipped
+        # windows. A final partial decimation interval cannot add a frame.
+        return torch.from_numpy(output[:length])
+
+
+@dataclass
 class LogSpectrogram:
     """Creates log10-scaled spectrogram from an EMG signal. In the case of
     multi-channeled signal, the channels are treated independently.
@@ -248,6 +301,9 @@ class SpecAugment:
             frequency bins. One mask erases an electrode with probability 1/2.
             (default: "specaug")
         acm_prob (float): Probability that a sample gets ACM. (default: 2/3)
+        freq_mask_reference_bins (int | None): For proportional masking, draw
+            widths as if that many bins were present, then scale and stochastically
+            round each width. None uses the original torchaudio masking.
     """
 
     n_time_masks: int = 0
@@ -259,6 +315,7 @@ class SpecAugment:
     mask_value: float = 0.0
     freq_mask_mode: str = "specaug"
     acm_prob: float = 2 / 3
+    freq_mask_reference_bins: int | None = None
 
     def __post_init__(self) -> None:
         assert self.freq_mask_mode in {"specaug", "acm"}
@@ -268,6 +325,14 @@ class SpecAugment:
         self.freq_mask = torchaudio.transforms.FrequencyMasking(
             self.freq_mask_param, iid_masks=self.iid_freq_masks
         )
+        if self.freq_mask_reference_bins is not None:
+            reference_bins = self.freq_mask_reference_bins
+            if (
+                not self.iid_freq_masks
+                or reference_bins <= 0
+                or not 0 <= self.freq_mask_param <= reference_bins
+            ):
+                raise ValueError("proportional masking requires iid masks and a valid reference width")
 
     def __call__(self, specgram: torch.Tensor) -> torch.Tensor:
         # (T, ..., C, freq) -> (..., C, freq, T)
@@ -286,10 +351,31 @@ class SpecAugment:
         else:
             n_f_masks = np.random.randint(self.n_freq_masks + 1)
             for _ in range(n_f_masks):
-                x = self.freq_mask(x, mask_value=self.mask_value)
+                if self.freq_mask_reference_bins is None:
+                    x = self.freq_mask(x, mask_value=self.mask_value)
+                else:
+                    x = self._proportional_frequency_mask(x)
 
         # (..., C, freq, T) -> (T, ..., C, freq)
         return x.movedim(-1, 0)
+
+    def _proportional_frequency_mask(self, x: torch.Tensor) -> torch.Tensor:
+        reference_bins = self.freq_mask_reference_bins
+        assert reference_bins is not None
+        if self.freq_mask_param == 0:
+            return x
+
+        bins = x.shape[-2]
+        shape = x.shape[:-2]  # One width and starting bin per band/electrode.
+        reference_width = torch.randint(self.freq_mask_param, shape, device=x.device)
+        scaled_width = reference_width * bins
+        whole = torch.div(scaled_width, reference_bins, rounding_mode="floor")
+        remainder = scaled_width % reference_bins
+        width = whole + (torch.randint(reference_bins, shape, device=x.device) < remainder)
+        start = (torch.rand(shape, device=x.device) * (bins - width + 1)).long()
+        positions = torch.arange(bins, device=x.device)
+        mask = (positions >= start[..., None]) & (positions < (start + width)[..., None])
+        return x.masked_fill(mask[..., None], self.mask_value)
 
 
 def aggressive_channel_mask(shape: Sequence[int], max_masks: int = 2) -> np.ndarray:

@@ -111,10 +111,10 @@ def main(config: DictConfig):
             trainer.checkpoint_callback.best_model_path
         )
 
-    # Validate and test on the best checkpoint (if training), or on the
+    # Evaluate the best checkpoint (if training), or the
     # loaded `config.checkpoint` (otherwise)
     val_metrics = trainer.validate(module, datamodule)
-    test_metrics = trainer.test(module, datamodule)
+    test_metrics = trainer.test(module, datamodule) if config.get("evaluate_test", True) else []
 
     results = {
         "val_metrics": val_metrics,
