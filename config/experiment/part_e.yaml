@@ -1,0 +1,46 @@
+# @package _global_
+# Append with +experiment=part_e; select a lower rate using part_e.rate.
+# Run the original 2 kHz baseline without this config.
+part_e:
+  rate: hz500
+  settings:
+    hz1000: {sample_rate: 1000, n_fft: 32, hop_length: 8, in_features: 272}
+    hz500: {sample_rate: 500, n_fft: 16, hop_length: 4, in_features: 144}
+    hz250: {sample_rate: 250, n_fft: 8, hop_length: 2, in_features: 80}
+  selected: ${part_e.settings.${part_e.rate}}
+
+downsample:
+  _target_: emg2qwerty.transforms.AntiAliasDownsample
+  source_rate: 2000
+  sample_rate: ${part_e.selected.sample_rate}
+  passband_fraction: 0.8
+  attenuation_db: 60.0
+
+logspec:
+  sample_rate: ${part_e.selected.sample_rate}
+  n_fft: ${part_e.selected.n_fft}
+  hop_length: ${part_e.selected.hop_length}
+
+module:
+  in_features: ${part_e.selected.in_features}
+
+specaug:
+  freq_mask_reference_bins: 33
+
+transforms:
+  train:
+    - ${to_tensor}
+    - ${band_rotation}
+    # Jitter stays on the native grid (±120 samples = ±60 ms).
+    - ${temporal_jitter}
+    - ${downsample}
+    - ${logspec}
+    - ${specaug}
+  val:
+    - ${to_tensor}
+    - ${downsample}
+    - ${logspec}
+  test: ${transforms.val}
+
+# Choose checkpoints and rates using validation before final test evaluation.
+evaluate_test: false

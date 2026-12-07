@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+project_root="$WORKSPACE"
+cd "$project_root"
+exec 9>full-run.lock
+flock -n 9 || { echo "A Part E full run already holds the lock"; exit 1; }
+sudo -n -l /usr/bin/systemctl poweroff >/dev/null
+mkdir -p runs
+run_root="$(mktemp -d "$project_root/runs/batchnorm-1501.XXXXXX")"
+ln -sfn "$run_root" runs/current
+finish() {
+  result=$?
+  trap - EXIT
+  printf 'Sequence exit=%s at %s. Powering off.\n' "$result" "$(date -Is)" >> "$run_root/status.log"
+  sync
+  if ! sudo -n /usr/bin/systemctl poweroff >> "$run_root/status.log" 2>&1; then
+    echo "Automatic poweroff failed" >> "$run_root/status.log"
+    exit 1
+  fi
+  exit "$result"
+}
+trap finish EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+test -f validation.ok
+cd source
+test ! -e checkpoints
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
+echo "Run directory $run_root"
+for rate in hz1000 hz500 hz250; do
+  echo "Starting $rate at $(date -Is)" | tee -a "$run_root/status.log"
+  start=$SECONDS
+  "$project_root/venv/bin/python" -u "$project_root/part-e-epoch-metrics.py" --config-path "$PWD/config" \
+    user=single_user module.norm=batchnorm optimizer=adam decoder=ctc_greedy \
+    seed=1501 batch_size=32 trainer.accelerator=gpu trainer.devices=1 \
+    trainer.max_epochs=40 +experiment=part_e "part_e.rate=$rate" \
+    evaluate_test=false "hydra.run.dir=$run_root/$rate" \
+    2>&1 | tee "$run_root/$rate.log"
+  echo "Finished $rate at $(date -Is), runtime_seconds=$((SECONDS-start))" | tee -a "$run_root/status.log"
+done
