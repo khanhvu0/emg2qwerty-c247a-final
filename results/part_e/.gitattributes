@@ -1,0 +1,2 @@
+# Preserve archived CSV line endings and byte-level provenance.
+*.csv -text whitespace=cr-at-eol

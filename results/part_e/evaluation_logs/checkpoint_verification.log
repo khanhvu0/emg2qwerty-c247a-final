@@ -1,0 +1,6 @@
+./hz1000/checkpoints/epoch=39-step=4800.ckpt: OK
+./hz1000/checkpoints/last.ckpt: OK
+./hz250/checkpoints/epoch=39-step=4800.ckpt: OK
+./hz250/checkpoints/last.ckpt: OK
+./hz500/checkpoints/epoch=36-step=4440.ckpt: OK
+./hz500/checkpoints/last.ckpt: OK

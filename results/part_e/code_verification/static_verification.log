@@ -1,0 +1,6 @@
+Recovered Python AST and configuration YAML parses passed.
+Dataset subject 89335547, disjoint 16/1/1 split.
+Held-out session 2021-06-02-1622682789-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+hz1000: 40 epochs, E20=41.89189147949219%, minimum=23.216659545898438% at epoch 40, 1505s, 5,096,707 trainable by architecture, archived test metrics empty.
+hz500: 40 epochs, E20=47.607444763183594%, minimum=25.011075973510742% at epoch 37, 1263s, 4,998,403 trainable by architecture, archived test metrics empty.
+hz250: 40 epochs, E20=55.09526062011719%, minimum=32.05582809448242% at epoch 40, 1192s, 4,949,251 trainable by architecture, archived test metrics empty.

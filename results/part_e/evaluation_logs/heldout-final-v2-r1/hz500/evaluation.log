@@ -1,0 +1,213 @@
+[2026-12-07 09:24:54,728][__main__][INFO] -
+Config:
+user: single_user
+dataset:
+  train:
+  - user: 89335547
+    session: 2021-06-03-1622765527-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-02-1622681518-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-04-1622863166-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-07-22-1627003020-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-07-21-1626916256-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-07-22-1627004019-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-05-1622885888-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-02-1622679967-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-03-1622764398-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-07-21-1626917264-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-05-1622889105-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-03-1622766673-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-04-1622861066-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-07-22-1627001995-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-05-1622884635-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-07-21-1626915176-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  val:
+  - user: 89335547
+    session: 2021-06-04-1622862148-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  test:
+  - user: 89335547
+    session: 2021-06-02-1622682789-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  root: /path/to/part-e-workspace/source/data
+to_tensor:
+  _target_: emg2qwerty.transforms.ToTensor
+  fields:
+  - emg_left
+  - emg_right
+band_rotation:
+  _target_: emg2qwerty.transforms.ForEach
+  transform:
+    _target_: emg2qwerty.transforms.RandomBandRotation
+    offsets:
+    - -1
+    - 0
+    - 1
+temporal_jitter:
+  _target_: emg2qwerty.transforms.TemporalAlignmentJitter
+  max_offset: 120
+logspec:
+  _target_: emg2qwerty.transforms.LogSpectrogram
+  n_fft: ${part_e.selected.n_fft}
+  hop_length: ${part_e.selected.hop_length}
+  freq_bands: full
+  sample_rate: ${part_e.selected.sample_rate}
+specaug:
+  _target_: emg2qwerty.transforms.SpecAugment
+  n_time_masks: 3
+  time_mask_param: 25
+  n_freq_masks: 2
+  freq_mask_param: 4
+  freq_mask_mode: specaug
+  acm_prob: 0.6666666666666666
+  freq_mask_reference_bins: 33
+transforms:
+  train:
+  - ${to_tensor}
+  - ${band_rotation}
+  - ${temporal_jitter}
+  - ${downsample}
+  - ${logspec}
+  - ${specaug}
+  val:
+  - ${to_tensor}
+  - ${downsample}
+  - ${logspec}
+  test: ${transforms.val}
+module:
+  _target_: emg2qwerty.lightning.TDSConvCTCModule
+  in_features: ${part_e.selected.in_features}
+  mlp_features:
+  - 384
+  block_channels:
+  - 24
+  - 24
+  - 24
+  - 24
+  kernel_width: 32
+  norm: batchnorm
+  rtn_warmup: 125
+  rtn_eps: 0.1
+datamodule:
+  _target_: emg2qwerty.lightning.WindowedEMGDataModule
+  window_length: 8000
+  padding:
+  - 1800
+  - 200
+optimizer:
+  _target_: torch.optim.Adam
+  lr: 0.001
+lr_scheduler:
+  scheduler:
+    _target_: pl_bolts.optimizers.lr_scheduler.LinearWarmupCosineAnnealingLR
+    warmup_epochs: 10
+    max_epochs: ${trainer.max_epochs}
+    warmup_start_lr: 1.0e-08
+    eta_min: 1.0e-06
+  interval: epoch
+decoder:
+  _target_: emg2qwerty.decoder.CTCGreedyDecoder
+seed: 1501
+batch_size: 32
+num_workers: 4
+train: false
+checkpoint: /path/to/part-e-workspace/runs/batchnorm-1501.dFFtcP/hz500/checkpoints/epoch=36-step=4440.ckpt
+monitor_metric: val/CER
+monitor_mode: min
+trainer:
+  accelerator: gpu
+  devices: 1
+  num_nodes: 1
+  max_epochs: 40
+  default_root_dir: /path/to/part-e-workspace/heldout-final-v2-r1/hz500/hydra_run
+callbacks:
+- _target_: pytorch_lightning.callbacks.LearningRateMonitor
+- _target_: pytorch_lightning.callbacks.ModelCheckpoint
+  dirpath: /path/to/part-e-workspace/heldout-final-v2-r1/hz500/hydra_run/checkpoints
+  monitor: val/CER
+  mode: min
+  save_last: true
+  verbose: true
+part_e:
+  rate: hz500
+  settings:
+    hz1000:
+      sample_rate: 1000
+      n_fft: 32
+      hop_length: 8
+      in_features: 272
+    hz500:
+      sample_rate: 500
+      n_fft: 16
+      hop_length: 4
+      in_features: 144
+    hz250:
+      sample_rate: 250
+      n_fft: 8
+      hop_length: 2
+      in_features: 80
+  selected: ${part_e.settings.${part_e.rate}}
+downsample:
+  _target_: emg2qwerty.transforms.AntiAliasDownsample
+  source_rate: 2000
+  sample_rate: ${part_e.selected.sample_rate}
+  passband_fraction: 0.8
+  attenuation_db: 60.0
+evaluate_test: true
+
+Global seed set to 1501
+[2026-12-07 09:24:54,730][__main__][INFO] - Instantiating LightningModule {'_target_': 'emg2qwerty.lightning.TDSConvCTCModule', 'in_features': '${part_e.selected.in_features}', 'mlp_features': [384], 'block_channels': [24, 24, 24, 24], 'kernel_width': 32, 'norm': 'batchnorm', 'rtn_warmup': 125, 'rtn_eps': 0.1}
+[2026-12-07 09:24:54,828][__main__][INFO] - Loading module from checkpoint /path/to/part-e-workspace/runs/batchnorm-1501.dFFtcP/hz500/checkpoints/epoch=36-step=4440.ckpt
+[2026-12-07 09:24:54,939][__main__][INFO] - Instantiating LightningDataModule {'_target_': 'emg2qwerty.lightning.WindowedEMGDataModule', 'window_length': 8000, 'padding': [1800, 200]}
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Missing logger folder: /path/to/part-e-workspace/heldout-final-v2-r1/hz500/hydra_run/lightning_logs
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Validation: 0it [00:00, ?it/s]Validation:   0%|          | 0/7 [00:00<?, ?it/s]Validation DataLoader 0:   0%|          | 0/7 [00:00<?, ?it/s]/path/to/part-e-workspace/venv/lib/python3.10/site-packages/torch/nn/modules/conv.py:456: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv2d(input, weight, bias, self.stride,
+Validation DataLoader 0:  14%|█▍        | 1/7 [00:00<00:02,  2.25it/s]Validation DataLoader 0:  29%|██▊       | 2/7 [00:00<00:01,  3.85it/s]Validation DataLoader 0:  43%|████▎     | 3/7 [00:00<00:00,  5.05it/s]Validation DataLoader 0:  57%|█████▋    | 4/7 [00:00<00:00,  6.01it/s]Validation DataLoader 0:  71%|███████▏  | 5/7 [00:00<00:00,  5.96it/s]Validation DataLoader 0:  86%|████████▌ | 6/7 [00:00<00:00,  6.58it/s]Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  7.33it/s]Validation DataLoader 0: 100%|██████████| 7/7 [00:00<00:00,  7.26it/s]
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃      Validate metric      ┃       DataLoader 0        ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│          val/CER          │    25.011075973510742     │
+│          val/DER          │    1.7722641229629517     │
+│          val/IER          │     7.399202346801758     │
+│          val/SER          │     15.83961009979248     │
+│         val/loss          │    0.8038330674171448     │
+└───────────────────────────┴───────────────────────────┘
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Testing: 0it [00:00, ?it/s]Testing:   0%|          | 0/1 [00:00<?, ?it/s]Testing DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]Testing DataLoader 0: 100%|██████████| 1/1 [00:01<00:00,  1.50s/it]Testing DataLoader 0: 100%|██████████| 1/1 [00:01<00:00,  1.51s/it]
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃        Test metric        ┃       DataLoader 0        ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│         test/CER          │     25.11346435546875     │
+│         test/DER          │    2.0315539836883545     │
+│         test/IER          │    6.7214179039001465     │
+│         test/SER          │    16.360492706298828     │
+│         test/loss         │    0.8008691668510437     │
+└───────────────────────────┴───────────────────────────┘
+{'val_metrics': [{'val/loss': 0.8038330674171448,
+                  'val/CER': 25.011075973510742,
+                  'val/IER': 7.399202346801758,
+                  'val/DER': 1.7722641229629517,
+                  'val/SER': 15.83961009979248}],
+ 'test_metrics': [{'test/loss': 0.8008691668510437,
+                   'test/CER': 25.11346435546875,
+                   'test/IER': 6.7214179039001465,
+                   'test/DER': 2.0315539836883545,
+                   'test/SER': 16.360492706298828}],
+ 'best_checkpoint': ''}

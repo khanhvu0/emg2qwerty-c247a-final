@@ -1,0 +1,12 @@
+- user=single_user
+- module.norm=batchnorm
+- optimizer=adam
+- decoder=ctc_greedy
+- seed=1501
+- batch_size=32
+- trainer.accelerator=gpu
+- trainer.devices=1
+- trainer.max_epochs=40
+- +experiment=part_e
+- part_e.rate=hz500
+- evaluate_test=false

@@ -1,0 +1,11 @@
+run,split,CER,SER,IER,DER,best_checkpoint
+batchnorm,val,22.817899703979492,14.244572639465332,6.468763828277588,2.1045634746551514,/path/to/part-b-workspace/logs/partb/batchnorm/checkpoints/epoch=35-step=4320.ckpt
+batchnorm,test,24.854116439819336,16.46855354309082,5.878539085388184,2.507024049758911,/path/to/part-b-workspace/logs/partb/batchnorm/checkpoints/epoch=35-step=4320.ckpt
+rtn,val,23.792644500732422,13.447053909301758,8.506867408752441,1.8387240171432495,/path/to/part-b-workspace/logs/partb/rtn/checkpoints/epoch=39-step=4800.ckpt
+rtn,test,23.600605010986328,15.733736991882324,5.792089939117432,2.0747785568237305,/path/to/part-b-workspace/logs/partb/rtn/checkpoints/epoch=39-step=4800.ckpt
+acm,val,31.214000701904297,16.858661651611328,12.583074569702148,1.7722641229629517,/path/to/part-b-workspace/logs/partb/acm/checkpoints/epoch=39-step=4800.ckpt
+acm,test,31.59714698791504,19.170087814331055,10.41711711883545,2.009941577911377,/path/to/part-b-workspace/logs/partb/acm/checkpoints/epoch=39-step=4800.ckpt
+rtn_acm,val,28.13469123840332,15.861763000488281,10.722197532653809,1.5507310628890991,/path/to/part-b-workspace/logs/partb/rtn_acm/checkpoints/epoch=38-step=4680.ckpt
+rtn_acm,test,26.453426361083984,16.49016571044922,7.693970203399658,2.269289016723633,/path/to/part-b-workspace/logs/partb/rtn_acm/checkpoints/epoch=38-step=4680.ckpt
+rtn_acm_rsg,val,30.593708038330078,17.10234832763672,11.852015495300293,1.6393442153930664,/path/to/part-b-workspace/logs/partb/rtn_acm_rsg/checkpoints/epoch=39-step=4800.ckpt
+rtn_acm_rsg,test,28.441755294799805,18.608169555664062,7.521071910858154,2.312513589859009,/path/to/part-b-workspace/logs/partb/rtn_acm_rsg/checkpoints/epoch=39-step=4800.ckpt

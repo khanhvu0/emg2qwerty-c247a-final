@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$HOME/part-e-cloud"
+exec > >(tee -a validation-status.log) 2>&1
+trap 'printf "FAILED line %s at %s\n" "$LINENO" "$(date -Is)"' ERR
+mkdir -p source/data
+tar --exclude='._*' -xzf incoming/part-e-source.tar.gz -C source
+cd source
+git hash-object config/experiment/part_e.yaml emg2qwerty/train.py emg2qwerty/transforms.py emg2qwerty/tests/part_e_test.py | diff - <(printf '%s\n' \
+  4cc847e496ed8e4f943e9fc110f565b2e574ae02 \
+  04da70bb2f888e2f9befe0bdac023ee1a183eb8b \
+  9919df5a6bbbd4fff0a294b276d1046a38c3d3ca \
+  42ec67132ae6259efdd0e3d803ba8cf12da10e64)
+for i in {1..120}; do
+  [[ -f ../bootstrap.ok ]] && break
+  sleep 2
+done
+test -f ../bootstrap.ok
+. ../venv/bin/activate
+python -m pip install -r requirements.txt > ../pip-install.log 2>&1
+python -m pip check
+python -m pip freeze > ../pip-freeze.txt
+python - <<'PY'
+import torch, torchaudio
+assert torch.cuda.is_available()
+assert (torch.ones(2, device="cuda") * 3).sum().item() == 6
+print(torch.__version__, torchaudio.__version__, torch.version.cuda, torch.cuda.get_device_name())
+PY
+for i in {1..360}; do
+  [[ $(stat -c %s ../incoming/89335547.zip 2>/dev/null || true) == 4726069674 ]] && break
+  sleep 5
+done
+test "$(stat -c %s ../incoming/89335547.zip)" = 4726069674
+unzip -j -n ../incoming/89335547.zip '89335547/*.hdf5' -d data > ../extraction.log
+export PART_E_DATA_ROOT="$PWD/data" OMP_NUM_THREADS=2
+python - <<'PY'
+from pathlib import Path
+from yaml import safe_load
+import h5py
+
+root = Path("data")
+splits = safe_load(Path("config/user/single_user.yaml").read_text())["dataset"]
+assert {key: len(sessions) for key, sessions in splits.items()} == {"train":16,"val":1,"test":1}
+expected = {s["session"] + ".hdf5" for sessions in splits.values() for s in sessions}
+assert {p.name for p in root.glob("*.hdf5")} == expected
+for name in expected:
+    with h5py.File(root / name) as recording:
+        assert len(recording)
+print("All 18 split files opened")
+PY
+df -h .
+python -m pytest -q emg2qwerty/tests/part_e_test.py -k course_data -rs | tee ../real-recording.log
+python -m pytest -q -rs | tee ../full-tests.log
+python -u -m emg2qwerty.train +experiment=part_e part_e.rate=hz500 \
+  trainer.accelerator=gpu trainer.devices=1 trainer.max_epochs=1 \
+  +trainer.limit_train_batches=2 +trainer.limit_val_batches=2 \
+  +trainer.num_sanity_val_steps=0 batch_size=2 num_workers=1 \
+  evaluate_test=false "hydra.run.dir=$HOME/part-e-cloud/smoke" 2>&1 | tee ../smoke.log
+python - <<'PY'
+import ast, math, re
+from pathlib import Path
+text = Path("../smoke.log").read_text()
+metrics = ast.literal_eval(re.search(r"'val_metrics':\s*(\[\{.*?\}\])", text, re.S)[1])[0]
+assert all(math.isfinite(metrics[f"val/{key}"]) for key in ("loss", "CER", "IER", "DER", "SER"))
+assert math.isclose(metrics["val/CER"], sum(metrics[f"val/{key}"] for key in ("IER","DER","SER")), rel_tol=1e-5)
+assert re.search(r"'test_metrics':\s*\[\]", text)
+assert Path("../smoke/checkpoints/last.ckpt").is_file()
+print(metrics)
+PY
+touch ../validation.ok

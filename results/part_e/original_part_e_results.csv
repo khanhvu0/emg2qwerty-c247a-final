@@ -1,0 +1,5 @@
+sampling_rate_hz,source,epochs,best_epoch,best_val_cer_pct,delta_vs_baseline_pp,historical_test_cer_pct,test_status,best_checkpoint,train_loss_at_best_epoch,val_loss_at_best_epoch,final_train_loss,final_val_loss,final_val_cer_pct,runtime_seconds
+2000,Part B historical reference,40,36,22.817899703979492,0,24.854116439819336,Part B historical result,epoch=35-step=4320.ckpt,,,,,,
+1000,Part E,40,40,23.216659545898438,0.3987598419189453,,Unevaluated,hz1000/checkpoints/epoch=39-step=4800.ckpt,0.7441220708900511,0.767857551574707,0.7441220708900511,0.767857551574707,23.216659545898438,1505
+500,Part E,40,37,25.011075973510742,2.19317626953125,,Unevaluated,hz500/checkpoints/epoch=36-step=4440.ckpt,0.8597084634618001,0.8038330674171448,0.8458482708893668,0.7970322370529175,25.27691650390625,1263
+250,Part E,40,40,32.05582809448242,9.23792839050293,,Unevaluated,hz250/checkpoints/epoch=39-step=4800.ckpt,1.11628503939319,1.0204318761825562,1.11628503939319,1.0204318761825562,32.05582809448242,1192

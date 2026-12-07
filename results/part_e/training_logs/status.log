@@ -1,0 +1,7 @@
+Starting hz1000 at 2026-12-01T03:33:53+00:00
+Finished hz1000 at 2026-12-01T03:58:58+00:00, runtime_seconds=1505
+Starting hz500 at 2026-12-01T03:58:58+00:00
+Finished hz500 at 2026-12-01T04:20:01+00:00, runtime_seconds=1263
+Starting hz250 at 2026-12-01T04:20:01+00:00
+Finished hz250 at 2026-12-01T04:39:53+00:00, runtime_seconds=1192
+Sequence exit=0 at 2026-12-01T04:39:53+00:00. Powering off.

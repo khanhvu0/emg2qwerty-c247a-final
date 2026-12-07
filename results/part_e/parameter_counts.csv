@@ -1,0 +1,5 @@
+rate_hz,trainable_parameters,approx_trainable_m,status,logged_estimated_size_mb,provenance
+2000,5293315,5.29,Exact architecture count from source configuration,,"Historical reference architecture, 528 inputs per wrist; V6 reports 5.29 M. No baseline checkpoint inspected."
+1000,5096707,5.1,Exact architecture count from source configuration,20.387,272 inputs per wrist; agrees with archived model summary
+500,4998403,5.0,Exact architecture count from source configuration,19.994,144 inputs per wrist; agrees with archived model summary
+250,4949251,4.9,Exact architecture count from source configuration,19.797,80 inputs per wrist; agrees with archived model summary

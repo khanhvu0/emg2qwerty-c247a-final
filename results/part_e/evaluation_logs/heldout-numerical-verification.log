@@ -1,0 +1,5 @@
+Held-out HDF5 SHA-256 matched the original subject archive.
+Verified remote transfer checksum list.
+1000: CER=23.362869262695312%, delta=-1.491247177124 pp, edits=1081/4627, predicted=4421
+500: CER=25.11346435546875%, delta=+0.259347915649 pp, edits=1162/4627, predicted=4410
+250: CER=31.402637481689453%, delta=+6.548521041870 pp, edits=1453/4627, predicted=4241

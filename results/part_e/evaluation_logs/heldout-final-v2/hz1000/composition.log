@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/path/to/part-e-workspace/source/emg2qwerty/train.py", line 129, in <module>
+    main()
+  File "/path/to/part-e-workspace/venv/lib/python3.10/site-packages/hydra/main.py", line 94, in decorated_main
+    _run_hydra(
+  File "/path/to/part-e-workspace/venv/lib/python3.10/site-packages/hydra/_internal/utils.py", line 404, in _run_hydra
+    run_and_report(
+  File "/path/to/part-e-workspace/venv/lib/python3.10/site-packages/hydra/_internal/utils.py", line 223, in run_and_report
+    raise ex
+  File "/path/to/part-e-workspace/venv/lib/python3.10/site-packages/hydra/_internal/utils.py", line 220, in run_and_report
+    return func()
+  File "/path/to/part-e-workspace/venv/lib/python3.10/site-packages/hydra/_internal/utils.py", line 405, in <lambda>
+    lambda: hydra.show_cfg(
+  File "/path/to/part-e-workspace/venv/lib/python3.10/site-packages/hydra/_internal/hydra.py", line 195, in show_cfg
+    cfg = self.compose_config(
+  File "/path/to/part-e-workspace/venv/lib/python3.10/site-packages/hydra/_internal/hydra.py", line 594, in compose_config
+    cfg = self.config_loader.load_configuration(
+  File "/path/to/part-e-workspace/venv/lib/python3.10/site-packages/hydra/_internal/config_loader_impl.py", line 142, in load_configuration
+    return self._load_configuration_impl(
+  File "/path/to/part-e-workspace/venv/lib/python3.10/site-packages/hydra/_internal/config_loader_impl.py", line 244, in _load_configuration_impl
+    parsed_overrides, caching_repo = self._parse_overrides_and_create_caching_repo(
+  File "/path/to/part-e-workspace/venv/lib/python3.10/site-packages/hydra/_internal/config_loader_impl.py", line 228, in _parse_overrides_and_create_caching_repo
+    parsed_overrides = parser.parse_overrides(overrides=overrides)
+  File "/path/to/part-e-workspace/venv/lib/python3.10/site-packages/hydra/core/override_parser/overrides_parser.py", line 96, in parse_overrides
+    raise OverrideParseException(
+hydra.errors.OverrideParseException: mismatched input '=' expecting <EOF>
+See https://hydra.cc/docs/1.2/advanced/override_grammar/basic for details

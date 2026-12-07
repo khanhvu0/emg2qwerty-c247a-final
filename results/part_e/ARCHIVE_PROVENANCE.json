@@ -1,0 +1,637 @@
+{
+  "code_verification/fir_verification.log": {
+    "original_sha256": "e56da47668b0f0158ea0fcb1c8bd712bd84518ac949f56856d10b360a3cf867a",
+    "published_sha256": "e56da47668b0f0158ea0fcb1c8bd712bd84518ac949f56856d10b360a3cf867a",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/code_verification/fir_verification.log"
+  },
+  "code_verification/git_provenance.log": {
+    "original_sha256": "7407976d8f9b7b56c754d0f9bfb06aa80298e71bc2f02d3fc99ba624f51428bc",
+    "published_sha256": "7407976d8f9b7b56c754d0f9bfb06aa80298e71bc2f02d3fc99ba624f51428bc",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/code_verification/git_provenance.log"
+  },
+  "code_verification/historical_linux_full-tests.log": {
+    "original_sha256": "0ffaf54fa102c08e541f2605c573f442d39fb498b93fc4fa97d134e52744e615",
+    "published_sha256": "cc8e4ad2e5bebd59b5f6618ec6900ead772e5792893394e41012198de675a889",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/code_verification/historical_linux_full-tests.log"
+  },
+  "code_verification/historical_linux_pip-freeze.txt": {
+    "original_sha256": "a78b4e864bff88bf66172e48d1fe98e7327c8527edc4573eae5282e6915de071",
+    "published_sha256": "a78b4e864bff88bf66172e48d1fe98e7327c8527edc4573eae5282e6915de071",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/code_verification/historical_linux_pip-freeze.txt"
+  },
+  "code_verification/historical_linux_real-recording.log": {
+    "original_sha256": "55305fa0c0298d0850ef92416bb56c98a41fd7ffb784ed7ee6a64e401b8aff96",
+    "published_sha256": "5add524e098b057cb1251637358bd5bfba61ce40ebbef11114ed2c9a0d621a32",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/code_verification/historical_linux_real-recording.log"
+  },
+  "code_verification/historical_linux_smoke.log": {
+    "original_sha256": "90c42bf0f8851fe3c9cd81b68b5d6da85a132ef84843dea58379401c65f52a9b",
+    "published_sha256": "b80c28feef13e9bb3c470a6ec1ab97e892908de642f983d7cbaa6ac4b70285df",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/code_verification/historical_linux_smoke.log"
+  },
+  "code_verification/historical_linux_validation_commands.sh.txt": {
+    "original_sha256": "c171502f4c9e21e20ff957ab4adb8893f9583f985f3129e12f4563fda515e71d",
+    "published_sha256": "c171502f4c9e21e20ff957ab4adb8893f9583f985f3129e12f4563fda515e71d",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/code_verification/historical_linux_validation_commands.sh"
+  },
+  "code_verification/part-e-vs-reference.patch": {
+    "original_sha256": "8009519458133c8bbb61ba4c7bc891fa8cce998968f6029e90245dcb6663945e",
+    "published_sha256": "8009519458133c8bbb61ba4c7bc891fa8cce998968f6029e90245dcb6663945e",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/code_verification/part-e-vs-reference.patch"
+  },
+  "code_verification/recovered_four_files.sha256": {
+    "original_sha256": "5a796718286a02c59c754fdfdf77eef0bf9accde3f85489ea05a0b818e66acdd",
+    "published_sha256": "5a796718286a02c59c754fdfdf77eef0bf9accde3f85489ea05a0b818e66acdd",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/code_verification/recovered_four_files.sha256"
+  },
+  "code_verification/reproduction_scripts.log": {
+    "original_sha256": "26bc6e37c7efb7347129641889c46a4dea88e3d0aa8751b4d628849168c49ad8",
+    "published_sha256": "26bc6e37c7efb7347129641889c46a4dea88e3d0aa8751b4d628849168c49ad8",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/code_verification/reproduction_scripts.log"
+  },
+  "code_verification/static_verification.log": {
+    "original_sha256": "d000d5f00df6e2c806e7d1f2defa671616eaec61257661877b83caead6f1c6c5",
+    "published_sha256": "d000d5f00df6e2c806e7d1f2defa671616eaec61257661877b83caead6f1c6c5",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/code_verification/static_verification.log"
+  },
+  "epoch_metrics_hz1000.csv": {
+    "original_sha256": "9ebc0a928a461b166dff8cbc49abe0502f843fe252eff07f4b4cd2c6e35ef775",
+    "published_sha256": "9ebc0a928a461b166dff8cbc49abe0502f843fe252eff07f4b4cd2c6e35ef775",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/epoch_metrics_hz1000.csv"
+  },
+  "epoch_metrics_hz250.csv": {
+    "original_sha256": "eda524a5170e38c2c963c2351eb1b84f67a59257ddaee52344fe755d005a026d",
+    "published_sha256": "eda524a5170e38c2c963c2351eb1b84f67a59257ddaee52344fe755d005a026d",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/epoch_metrics_hz250.csv"
+  },
+  "epoch_metrics_hz500.csv": {
+    "original_sha256": "be4b06e68cb96b38b5ee72008fa34d5065b19e54a6a9155d03d219c1fa9e7aa7",
+    "published_sha256": "be4b06e68cb96b38b5ee72008fa34d5065b19e54a6a9155d03d219c1fa9e7aa7",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/epoch_metrics_hz500.csv"
+  },
+  "evaluation_logs/STATUS.md": {
+    "original_sha256": "c1f1edece2346e18ed09732a7533165ccefcec68228645d14f84b4a78575f87b",
+    "published_sha256": "d265099a5a7de559ecbac0f434402606dd63d4a49360d69aa78020ea6ea3594b",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/STATUS.md"
+  },
+  "evaluation_logs/checkpoint_verification.log": {
+    "original_sha256": "f3fe032ce610bb09455d31650d23d9baf63eb788ad82a29694084ad8ba98b008",
+    "published_sha256": "f3fe032ce610bb09455d31650d23d9baf63eb788ad82a29694084ad8ba98b008",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/checkpoint_verification.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz1000/checkpoint-after.log": {
+    "original_sha256": "d4eda5f7fb051b5fa47bb098b49acc96ebcd76f4009bb6f9ce65751d17c73755",
+    "published_sha256": "442b11808c1d2c0119022c407e293561f4e706d7db39f543e189bf52fe255734",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz1000/checkpoint-after.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz1000/checkpoint-before.log": {
+    "original_sha256": "d4eda5f7fb051b5fa47bb098b49acc96ebcd76f4009bb6f9ce65751d17c73755",
+    "published_sha256": "442b11808c1d2c0119022c407e293561f4e706d7db39f543e189bf52fe255734",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz1000/checkpoint-before.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz1000/checkpoint.sha256": {
+    "original_sha256": "2c0eade3d5a8b4e1c51c1f0b034a36d683fd457787c339d1d5c40aee869a14a6",
+    "published_sha256": "203bd0e6106dc5ef269fb57eccf4ac4c0d3b8c9dbb2cceeeabd0d3f9d34fca50",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz1000/checkpoint.sha256"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz1000/command.sh.txt": {
+    "original_sha256": "706250dd47ccedc624fa40f8a2e950bca1e19ce29fdd648e190062c0b347c2a9",
+    "published_sha256": "1e2316b0876e5a2cedb552e5987a5b4a461a844163323028d7ab424d073529f8",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz1000/command.sh"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz1000/composition.log": {
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz1000/composition.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz1000/evaluation.log": {
+    "original_sha256": "347559e4621d12f61df91fe58c014c91b4116075673b2ae198f22246aa48b891",
+    "published_sha256": "f2b7a31ef25fc0a792280b47f1ba9df2ee545cda6019b5e909f824ec174378d7",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz1000/evaluation.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz1000/exit-status.txt": {
+    "original_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "published_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz1000/exit-status.txt"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz1000/hydra_run/emg2qwerty.log": {
+    "original_sha256": "f1d73bc0c507055ad50f06da7b9a936dff5751e97fc5a804181daa00fbbc2f67",
+    "published_sha256": "cd3ba838d7670f3ddc5f94c4ad34e7c280975f066245d307e559bcbccc88fa0f",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2-r1/hz1000/hydra_run/emg2qwerty.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz1000/hydra_run/hydra_configs/config.yaml": {
+    "original_sha256": "e05699660065e79ba9532b0551e870e273c49a9d9c5585391fdcac9ee937ddf0",
+    "published_sha256": "a00feb6969ff19b0550bcd1bedfbcbc36b0b21ca3dc19df2eeacfdea2b7cdd9f",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2-r1/hz1000/hydra_run/hydra_configs/config.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz1000/hydra_run/hydra_configs/hydra.yaml": {
+    "original_sha256": "e97809be5134729205177fa85302f210f4be5923c3eb60b5b996a7c0cf77e0cb",
+    "published_sha256": "4723cf48606a5cb164e7d3bb88f6b69c09c7b187bfed4303246b33c6fc5319ab",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2-r1/hz1000/hydra_run/hydra_configs/hydra.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz1000/hydra_run/hydra_configs/overrides.yaml": {
+    "original_sha256": "00d978d9a1c75c490b3b3041427868b84b167d08fe15ead6b7c4b1b958bde542",
+    "published_sha256": "a60caf2e927f049cf2a695407637292e0dc3c25d4587987ea4e475e8eb4d7378",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2-r1/hz1000/hydra_run/hydra_configs/overrides.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz1000/hydra_run/lightning_logs/version_0/hparams.yaml": {
+    "original_sha256": "0009d2a506e321a2da5ae3662309b1cfd8516719839098de95bd25b77fd25bc7",
+    "published_sha256": "0009d2a506e321a2da5ae3662309b1cfd8516719839098de95bd25b77fd25bc7",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2-r1/hz1000/hydra_run/lightning_logs/version_0/hparams.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz1000/original-config.yaml": {
+    "original_sha256": "2c97e0ed635795e7152e7f17f0e63ac8b656e3e903842fca3ba41281061c4806",
+    "published_sha256": "2c97e0ed635795e7152e7f17f0e63ac8b656e3e903842fca3ba41281061c4806",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz1000/original-config.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz1000/preflight.log": {
+    "original_sha256": "640735813c8c9ab82f0356c495d8bdc297ff5d16890b899eaa51675af89fbc0f",
+    "published_sha256": "4efe08070d22c9f9a87a0d809b86e3771a172907313b978c4f3d82736f12aae0",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz1000/preflight.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz1000/resolved-evaluation.yaml": {
+    "original_sha256": "b414a02faa49a2363df37a4da24bfd3cbe22a010bcfef118f5d26cf988677207",
+    "published_sha256": "69772ef4d2621a72a07f0172ca2c24b9496fa18e755ecf371d177f27bc61c302",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz1000/resolved-evaluation.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz250/checkpoint-after.log": {
+    "original_sha256": "bd132df189d246f55f14e9f2f9f308fa53f554f53dd2efa5b162a2ca1a653aea",
+    "published_sha256": "1677f36f43032251c20a7488e0ae4c86c01425271ed1a3e013ee9d89e17e94fd",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz250/checkpoint-after.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz250/checkpoint-before.log": {
+    "original_sha256": "bd132df189d246f55f14e9f2f9f308fa53f554f53dd2efa5b162a2ca1a653aea",
+    "published_sha256": "1677f36f43032251c20a7488e0ae4c86c01425271ed1a3e013ee9d89e17e94fd",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz250/checkpoint-before.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz250/checkpoint.sha256": {
+    "original_sha256": "06a293d29b0537552a12e0a9fa7fd34600f02b8cab0085efc6a87af84d770f8a",
+    "published_sha256": "80e0f77f024130b6b8fd4ed07ea991bde5bc10a9ce3e0937d0c509ca20758704",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz250/checkpoint.sha256"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz250/command.sh.txt": {
+    "original_sha256": "e6b283dde88c7611555ca1eed073bbd24ebca6ee8d6425e2df5e79aa73276ac4",
+    "published_sha256": "90d08016ac76458191935499da37f1f5cca922957582c777487b2fd7b31fb0c1",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz250/command.sh"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz250/composition.log": {
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz250/composition.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz250/evaluation.log": {
+    "original_sha256": "3eb9dc1a78f6a91c50856bc44a057458468f87a1837636ad5d9ec52ad7a7afce",
+    "published_sha256": "73620c48da66195da36b2cdbedb2d794ba38e246f7af8153ff582791f68081e4",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz250/evaluation.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz250/exit-status.txt": {
+    "original_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "published_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz250/exit-status.txt"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz250/hydra_run/emg2qwerty.log": {
+    "original_sha256": "cdfd9322f7e07ec8c02a10494402d8c7748b8bccf4909aadc011962ed0384aca",
+    "published_sha256": "50af1722f65e576ddc2f75600b129c3577981ef0ce10c37b54cf712a22539865",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2-r1/hz250/hydra_run/emg2qwerty.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz250/hydra_run/hydra_configs/config.yaml": {
+    "original_sha256": "e9da9c72df57a6268d7f15f1277c9ad112d3719e3747145bcb63a0fea80dae90",
+    "published_sha256": "cc2bea54de02419fa930d9c7bed51ffa58ae3895ffb065ec2844c9502623f2ec",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2-r1/hz250/hydra_run/hydra_configs/config.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz250/hydra_run/hydra_configs/hydra.yaml": {
+    "original_sha256": "89fb2d9c8c9a5ccd260deee41eb0f32c9c09ff51e6acf17b6b0dc9a64b41f9c8",
+    "published_sha256": "a6b81a4a02cef9285fe16cd9f51bb6d5482b17c66ba8d52ffc6f8b00d5e3ac4b",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2-r1/hz250/hydra_run/hydra_configs/hydra.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz250/hydra_run/hydra_configs/overrides.yaml": {
+    "original_sha256": "a00151fca8d59355019ef53b117e1fd260a94907513d2b1368634e0645d90bb4",
+    "published_sha256": "97d2bca5507a8c1c70141bea90a3d93dcbb94a4438ac019aeaf60fa68ae5a6c3",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2-r1/hz250/hydra_run/hydra_configs/overrides.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz250/hydra_run/lightning_logs/version_0/hparams.yaml": {
+    "original_sha256": "973e78a4f6ddb0e8ae9c0eb3a3430fc4be0ef05eeb4e68cc0b853879e930958e",
+    "published_sha256": "973e78a4f6ddb0e8ae9c0eb3a3430fc4be0ef05eeb4e68cc0b853879e930958e",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2-r1/hz250/hydra_run/lightning_logs/version_0/hparams.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz250/original-config.yaml": {
+    "original_sha256": "0ced69acc6f63208b421437e257df003ba995ec69c510c8aad5bea602b08f8c9",
+    "published_sha256": "0ced69acc6f63208b421437e257df003ba995ec69c510c8aad5bea602b08f8c9",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz250/original-config.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz250/preflight.log": {
+    "original_sha256": "2c310c7bce3291db5a520ffc46399ff7a6dfd93624603a15a44fd41411f3b524",
+    "published_sha256": "940946d7e18672c45cb4850538926817bc3566bb128ff9e0922b567a86e75a06",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz250/preflight.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz250/resolved-evaluation.yaml": {
+    "original_sha256": "2f0dde475154d82fd41229172f464ebbd90f2260072364470f5d11216e3aff59",
+    "published_sha256": "add92a7afe6dbdeda93c054e88719146496eeb9ba13c7c16c346361f27b0514c",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz250/resolved-evaluation.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz500/checkpoint-after.log": {
+    "original_sha256": "18a7d46b7665226bd172b36e97dad09de545e881529f51e328daa13acd837933",
+    "published_sha256": "b6a4e98a9d0f768de73fb6af0598da57a50ec342d9af94ce2fca1835dc24b23b",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz500/checkpoint-after.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz500/checkpoint-before.log": {
+    "original_sha256": "18a7d46b7665226bd172b36e97dad09de545e881529f51e328daa13acd837933",
+    "published_sha256": "b6a4e98a9d0f768de73fb6af0598da57a50ec342d9af94ce2fca1835dc24b23b",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz500/checkpoint-before.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz500/checkpoint.sha256": {
+    "original_sha256": "84da248ad9e7dbbb1e0563d472fbf36935d08a5c1454320b9ac25cf16b09f178",
+    "published_sha256": "1691d5fc1974dd237c10a85d1690d98cf1822b13b12006fbf3ecb95fe1bbe767",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz500/checkpoint.sha256"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz500/command.sh.txt": {
+    "original_sha256": "dd448fc2c00df0ac802a6f994c63d55cc43fd6a68b10796975fbbe58a3006794",
+    "published_sha256": "40173f95cb213fd2a0ea503a0360ac491fc69ff22d11d41be85a382e13da1b7d",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz500/command.sh"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz500/composition.log": {
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz500/composition.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz500/evaluation.log": {
+    "original_sha256": "337577abfd46834d22d270fb39538ced93006a34b434a2de254ff35b1455e022",
+    "published_sha256": "0f4b49f532973bbb5cb9e071b38e295ba60657e7cd0987592aff497c795907bc",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz500/evaluation.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz500/exit-status.txt": {
+    "original_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "published_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz500/exit-status.txt"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz500/hydra_run/emg2qwerty.log": {
+    "original_sha256": "a25fa42733102597b0f696ee19061aefbb5eb380049dd5a7cb313d1b0ed20202",
+    "published_sha256": "407485dfc0886905826061a06f5e23f038ed38b56bacda0c687f594308480aa0",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2-r1/hz500/hydra_run/emg2qwerty.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz500/hydra_run/hydra_configs/config.yaml": {
+    "original_sha256": "e7afbe5bb4d1037ed209d8ef9d18ddf5835bc69f156f2591342321652c76480b",
+    "published_sha256": "a42aeff8b188b49618c480482ddac0149307703bc7f7c8ee6a92bdef0edfacd5",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2-r1/hz500/hydra_run/hydra_configs/config.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz500/hydra_run/hydra_configs/hydra.yaml": {
+    "original_sha256": "0fe4986dbf0b16ab5f086674ffbb23544967f402bdb1e7c2d0044b713f2abbbc",
+    "published_sha256": "ef442e9a6ce55d7db516ff0efc5fdc34b40cf817664b9051ead6b3dd04ce274e",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2-r1/hz500/hydra_run/hydra_configs/hydra.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz500/hydra_run/hydra_configs/overrides.yaml": {
+    "original_sha256": "21249e9767dd93ae71de34082d273fff0bd1b12e9de6d8cd1440ad832c7f14cb",
+    "published_sha256": "cfec61bd8b0a9baf25c352344d2a980dafea01f845ce0bda55d6938b3d8d9ca2",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2-r1/hz500/hydra_run/hydra_configs/overrides.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz500/hydra_run/lightning_logs/version_0/hparams.yaml": {
+    "original_sha256": "4d04597a62a625a0588aa40faf8c7e4ad0d499d881784f1149e606fa5a2e34f9",
+    "published_sha256": "4d04597a62a625a0588aa40faf8c7e4ad0d499d881784f1149e606fa5a2e34f9",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2-r1/hz500/hydra_run/lightning_logs/version_0/hparams.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz500/original-config.yaml": {
+    "original_sha256": "58e012091684c6e46cd64980a949ab1de52831d32ef338075c5f90b13c2183a2",
+    "published_sha256": "58e012091684c6e46cd64980a949ab1de52831d32ef338075c5f90b13c2183a2",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz500/original-config.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz500/preflight.log": {
+    "original_sha256": "3a8c5b897a422392e86f2cba1f564397bf7345dc85eae550cee060f94ee8d385",
+    "published_sha256": "237e0b038e8c4fac177f18f0305e013120a814e54a2b4996b366be03aedd32eb",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz500/preflight.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/hz500/resolved-evaluation.yaml": {
+    "original_sha256": "9a5308a8f1e67202b89c0328d4e38b3978183e4c3c224a1a8975489e3866e98b",
+    "published_sha256": "e5a83075c5029881b41d364a54df5130805944ce676def6a51b01d5e6b0d3d40",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/hz500/resolved-evaluation.yaml"
+  },
+  "evaluation_logs/heldout-final-v2-r1/reference-count-warnings.log": {
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/reference-count-warnings.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/reference-count.log": {
+    "original_sha256": "d73791045cd596981d1b488040aaaacfbdbb7852c9a47c4387c2e9afa9e60190",
+    "published_sha256": "9e969d5384f94dd082367a994d57736cbf6787745317cd3a849d9fa1fdae2a45",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/reference-count.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/runtime.txt": {
+    "original_sha256": "d44ec71ab8175fad305561ad876026b4955ef503ba2842503aa17d12a3469a66",
+    "published_sha256": "124b7ae7dfb7fbbaeb10f98d18c9d455ca0116cb5f318b4cc73ecd542b597e23",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/runtime.txt"
+  },
+  "evaluation_logs/heldout-final-v2-r1/status.log": {
+    "original_sha256": "3ef7c987d054a4a1fcedf3759c75054adbd7b7ae5e7ec4a6fe24cf1d3fece36f",
+    "published_sha256": "3ef7c987d054a4a1fcedf3759c75054adbd7b7ae5e7ec4a6fe24cf1d3fece36f",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/status.log"
+  },
+  "evaluation_logs/heldout-final-v2-r1/test-recording.sha256": {
+    "original_sha256": "4cf7bf0523fd99ef68e7da10578ac6093f9fdeef0c84c19012b5b33d6d52a2ef",
+    "published_sha256": "9930927a13bb74c4ef89fab34f11f1bb29838f1e2946aab1f65309c70eeafddc",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/evaluation_logs/heldout-final-v2-r1/test-recording.sha256"
+  },
+  "evaluation_logs/heldout-final-v2/hz1000/checkpoint-before.log": {
+    "original_sha256": "d4eda5f7fb051b5fa47bb098b49acc96ebcd76f4009bb6f9ce65751d17c73755",
+    "published_sha256": "442b11808c1d2c0119022c407e293561f4e706d7db39f543e189bf52fe255734",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2/hz1000/checkpoint-before.log"
+  },
+  "evaluation_logs/heldout-final-v2/hz1000/checkpoint.sha256": {
+    "original_sha256": "2c0eade3d5a8b4e1c51c1f0b034a36d683fd457787c339d1d5c40aee869a14a6",
+    "published_sha256": "203bd0e6106dc5ef269fb57eccf4ac4c0d3b8c9dbb2cceeeabd0d3f9d34fca50",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2/hz1000/checkpoint.sha256"
+  },
+  "evaluation_logs/heldout-final-v2/hz1000/command.sh.txt": {
+    "original_sha256": "62605d07ee29beb2fa5010cbbf0c83585f8ee5e7afedf8464f1c7d8789554820",
+    "published_sha256": "7eaa713ddfc70a7f9729fa28b02587ce6a96df0ba04dae14c4f50470447a0cce",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2/hz1000/command.sh"
+  },
+  "evaluation_logs/heldout-final-v2/hz1000/composition.log": {
+    "original_sha256": "75cb2d2c7e1eea2358bd6532fd087dd5f5ce22fa83562958b6908e3d6d2c1239",
+    "published_sha256": "4e6f3d43e0e2dafe4c764132c92b491b47a980ce2e1949195220c8206bacebca",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2/hz1000/composition.log"
+  },
+  "evaluation_logs/heldout-final-v2/hz1000/original-config.yaml": {
+    "original_sha256": "2c97e0ed635795e7152e7f17f0e63ac8b656e3e903842fca3ba41281061c4806",
+    "published_sha256": "2c97e0ed635795e7152e7f17f0e63ac8b656e3e903842fca3ba41281061c4806",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2/hz1000/original-config.yaml"
+  },
+  "evaluation_logs/heldout-final-v2/hz1000/resolved-evaluation.yaml": {
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2/hz1000/resolved-evaluation.yaml"
+  },
+  "evaluation_logs/heldout-final-v2/runtime.txt": {
+    "original_sha256": "0dd02b46f52fa849f5af5e42687c350438ef8e76e50d851f1cd5b50fd25286c5",
+    "published_sha256": "ab9b3a65687fcf881505ad3f3df532f24d473918d2d797b3d8fdc187ac443004",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2/runtime.txt"
+  },
+  "evaluation_logs/heldout-numerical-verification.log": {
+    "original_sha256": "3012350f0d6d3b627a4738903d75e5309c7c60b6881429f9331803c872993d34",
+    "published_sha256": "3012350f0d6d3b627a4738903d75e5309c7c60b6881429f9331803c872993d34",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-numerical-verification.log"
+  },
+  "evaluation_logs/historical_transfer.sha256": {
+    "original_sha256": "ce3b2f91a117072dcb9d274691e6a4b1db987b5a8f7d9c2d5a4b0f63f1ad08ec",
+    "published_sha256": "6d51192baabe08d5d8b7bec70109c389c9e7c1787a110919cf75b24cee3e8b73",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/heldout-final-v2-transfer.sha256"
+  },
+  "evaluation_logs/vm-status.json": {
+    "original_sha256": "6e8fdaa608a64d06b1393ef023a512ecd78dfba32ac6a3c1789a49e8d67e061c",
+    "published_sha256": "22104d789800b5b358b5e739128440e8aef5e5d80a5226bfd6cc5f6948d0c525",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/vm-status.json"
+  },
+  "evaluation_logs/vm-stop.log": {
+    "original_sha256": "7b4e392bb9edc36e67e73c5e9e2e933e5d6152c356ce1e1ddb7e5467e2a2c80f",
+    "published_sha256": "43db852bfe014dbe5b3de20b3b698fc6f3163208ae604065aae028a3463afea5",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/vm-stop.log"
+  },
+  "evaluation_logs/vm-transfer-verification.log": {
+    "original_sha256": "3d1988311614bb0d588d6c208e8092fe95ba284b9cb4b1569eb189142a77e39d",
+    "published_sha256": "f341a807b45d337184c79002efa1559d49c55b45da61f0749879ba211c41caa5",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/evaluation_logs/vm-transfer-verification.log"
+  },
+  "figures/accuracy_vs_sample_reduction.pdf": {
+    "original_sha256": "fbdb0e5cce2d710a64448b57de95126ae912cea5f425692812d02ba22d385a7c",
+    "published_sha256": "fbdb0e5cce2d710a64448b57de95126ae912cea5f425692812d02ba22d385a7c",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/figures/accuracy_vs_sample_reduction.pdf"
+  },
+  "figures/accuracy_vs_sample_reduction.png": {
+    "original_sha256": "d9f04dde4d08a67fb4d43c397fcbf6bd19ead95ebdfcca85e66140151c84b0d6",
+    "published_sha256": "d9f04dde4d08a67fb4d43c397fcbf6bd19ead95ebdfcca85e66140151c84b0d6",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/figures/accuracy_vs_sample_reduction.png"
+  },
+  "figures/historical_training/01-training-loss.pdf": {
+    "original_sha256": "f1bf2035555e6d73d8d891da334c5b1554190b869fbd85c7b6b2d3a4466718da",
+    "published_sha256": "f1bf2035555e6d73d8d891da334c5b1554190b869fbd85c7b6b2d3a4466718da",
+    "source": "Part-E-Results (2).zip::Part-E-Results/figures/01-training-loss.pdf"
+  },
+  "figures/historical_training/01-training-loss.png": {
+    "original_sha256": "554b5bb482eeb0d8db69f7d6265a8f738cb0ad97d120c3a47cecd7ab0db50a78",
+    "published_sha256": "554b5bb482eeb0d8db69f7d6265a8f738cb0ad97d120c3a47cecd7ab0db50a78",
+    "source": "Part-E-Results (2).zip::Part-E-Results/figures/01-training-loss.png"
+  },
+  "figures/historical_training/02-validation-loss.pdf": {
+    "original_sha256": "2bb6c69acff07cf77bb85a4061b89f98bfd08a0d351dfc7504a0efb052950c6f",
+    "published_sha256": "2bb6c69acff07cf77bb85a4061b89f98bfd08a0d351dfc7504a0efb052950c6f",
+    "source": "Part-E-Results (2).zip::Part-E-Results/figures/02-validation-loss.pdf"
+  },
+  "figures/historical_training/02-validation-loss.png": {
+    "original_sha256": "f29982b546cb335192f0431a1f349d9f46118fc52c30e0fa1f7e8857ca23b316",
+    "published_sha256": "f29982b546cb335192f0431a1f349d9f46118fc52c30e0fa1f7e8857ca23b316",
+    "source": "Part-E-Results (2).zip::Part-E-Results/figures/02-validation-loss.png"
+  },
+  "figures/historical_training/03-validation-cer.pdf": {
+    "original_sha256": "5ecf45e91a371b6b8aed44fe6b996b5562df022c4426bfddee4b9196bccbf601",
+    "published_sha256": "5ecf45e91a371b6b8aed44fe6b996b5562df022c4426bfddee4b9196bccbf601",
+    "source": "Part-E-Results (2).zip::Part-E-Results/figures/03-validation-cer.pdf"
+  },
+  "figures/historical_training/03-validation-cer.png": {
+    "original_sha256": "d55e39a773cf2ff33543989100f93b62cbce633a5e3f55f42eb2918b8c44d2b3",
+    "published_sha256": "d55e39a773cf2ff33543989100f93b62cbce633a5e3f55f42eb2918b8c44d2b3",
+    "source": "Part-E-Results (2).zip::Part-E-Results/figures/03-validation-cer.png"
+  },
+  "figures/historical_training/04-best-validation-cer.pdf": {
+    "original_sha256": "c7bfad4fcca0fea2c477d15e65a4f7dff5f349fffd36def7f46414aaf06ef531",
+    "published_sha256": "c7bfad4fcca0fea2c477d15e65a4f7dff5f349fffd36def7f46414aaf06ef531",
+    "source": "Part-E-Results (2).zip::Part-E-Results/figures/04-best-validation-cer.pdf"
+  },
+  "figures/historical_training/04-best-validation-cer.png": {
+    "original_sha256": "8c780216ca91b9146820cf2bf7f83381420531702ba7231a70056494db9637d2",
+    "published_sha256": "8c780216ca91b9146820cf2bf7f83381420531702ba7231a70056494db9637d2",
+    "source": "Part-E-Results (2).zip::Part-E-Results/figures/04-best-validation-cer.png"
+  },
+  "figures/historical_training/05-training-runtime.pdf": {
+    "original_sha256": "88a3dbcb73a550f3c861d27af610bfefe14f202212e352b47de2afcaab32f515",
+    "published_sha256": "88a3dbcb73a550f3c861d27af610bfefe14f202212e352b47de2afcaab32f515",
+    "source": "Part-E-Results (2).zip::Part-E-Results/figures/05-training-runtime.pdf"
+  },
+  "figures/historical_training/05-training-runtime.png": {
+    "original_sha256": "e672187f4df20c11ed4857b5bddc89bc93c70b67306930085736de0f517c801f",
+    "published_sha256": "e672187f4df20c11ed4857b5bddc89bc93c70b67306930085736de0f517c801f",
+    "source": "Part-E-Results (2).zip::Part-E-Results/figures/05-training-runtime.png"
+  },
+  "figures/validation_learning_curves_combined.pdf": {
+    "original_sha256": "0d738dd88c01efd683ba6fc9fc833a7d807a9bfa834d7a45dab2774afd017284",
+    "published_sha256": "0d738dd88c01efd683ba6fc9fc833a7d807a9bfa834d7a45dab2774afd017284",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/figures/validation_learning_curves_combined.pdf"
+  },
+  "figures/validation_learning_curves_combined.png": {
+    "original_sha256": "8ce19961c7fab0b33c518fbc802597d0e2a244ac33925cbbc62fb9905d719af9",
+    "published_sha256": "8ce19961c7fab0b33c518fbc802597d0e2a244ac33925cbbc62fb9905d719af9",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/figures/validation_learning_curves_combined.png"
+  },
+  "figures/validation_learning_curves_full.pdf": {
+    "original_sha256": "3661e77b849dd56b5d15e6999305819c5e84ae394923d13955015180b02270c4",
+    "published_sha256": "3661e77b849dd56b5d15e6999305819c5e84ae394923d13955015180b02270c4",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/figures/validation_learning_curves_full.pdf"
+  },
+  "figures/validation_learning_curves_full.png": {
+    "original_sha256": "c2281db8e2f9d97de3685289a14ea0c78024cbaa2e1b5662f5d68a0c50e8e8cc",
+    "published_sha256": "c2281db8e2f9d97de3685289a14ea0c78024cbaa2e1b5662f5d68a0c50e8e8cc",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/figures/validation_learning_curves_full.png"
+  },
+  "figures/validation_learning_curves_zoomed.pdf": {
+    "original_sha256": "66e3c22bbfc5ea4d4a811b1b07fa83d41efb6109efa5bd2a158d625ca3b5604a",
+    "published_sha256": "66e3c22bbfc5ea4d4a811b1b07fa83d41efb6109efa5bd2a158d625ca3b5604a",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/figures/validation_learning_curves_zoomed.pdf"
+  },
+  "figures/validation_learning_curves_zoomed.png": {
+    "original_sha256": "00548ee86469dea7fc4a837ef587bf2969b5443b9cb89d84cbcc19549e7a8eab",
+    "published_sha256": "00548ee86469dea7fc4a837ef587bf2969b5443b9cb89d84cbcc19549e7a8eab",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/figures/validation_learning_curves_zoomed.png"
+  },
+  "final_test_results.csv": {
+    "original_sha256": "e16e87f7861aee3bbbdc0f5f2ff85521ebeac678ab6143938b92028cb785926c",
+    "published_sha256": "4f3e433a1a3b72fa07dbaf800b7d4ce0ea364cc3b2a4125371d7e9e4e25c4713",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/final_test_results.csv"
+  },
+  "fir_verification.csv": {
+    "original_sha256": "87f70c2891478fa3071b4842246213506b1cc4778ee892f450ba2b43801521fd",
+    "published_sha256": "87f70c2891478fa3071b4842246213506b1cc4778ee892f450ba2b43801521fd",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/fir_verification.csv"
+  },
+  "historical_part_b_final.csv": {
+    "original_sha256": "93f9efac294496093a76fe6231d971711d17085dd11518e23aeac52e03dee787",
+    "published_sha256": "0ccc0e6441758e60a9e05d8da5a57c8af07c3e5872d9740dba05b85a63cf930e",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/historical_part_b_final.csv"
+  },
+  "original_part_e_results.csv": {
+    "original_sha256": "bc16d0633b53d44cf2dd076a2ccb33b87979130fda60a61f12e5d2b3826f9534",
+    "published_sha256": "bc16d0633b53d44cf2dd076a2ccb33b87979130fda60a61f12e5d2b3826f9534",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/original_part_e_results.csv"
+  },
+  "parameter_counts.csv": {
+    "original_sha256": "16f003db3214c83fad43a81f69db4babfc8ab6a8d6fc9fd2c3fa49d8dd46e843",
+    "published_sha256": "16f003db3214c83fad43a81f69db4babfc8ab6a8d6fc9fd2c3fa49d8dd46e843",
+    "source": "ECE247A_Independent_Grading_Package_v2.zip::03_archived_evidence/parameter_counts.csv"
+  },
+  "training_logs/SHA256SUMS": {
+    "original_sha256": "5133e486c7fbb9d47fbbeb6e989efa1b43b2f0bca1f824422262e818ce05654d",
+    "published_sha256": "92e1c358303304f825a2054377f0ff95d7451ff1a8d661771a37faeb908ceaf8",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/SHA256SUMS"
+  },
+  "training_logs/archive_provenance.json": {
+    "original_sha256": "5a474a8e3f5cf8e1cf17d1934a5500667205c28276bbcf8cd9c85f39df60819c",
+    "published_sha256": "9256512b37073fde5694f9246f2ac266939773f4beb440f5ba638cf17ff2f980",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/archive_provenance.json"
+  },
+  "training_logs/historical_training_commands.sh.txt": {
+    "original_sha256": "f2c4e8a2a571465b21d5dbc41f8f46f1e460136604ccfd3bd69cb833d3a22703",
+    "published_sha256": "f2c4e8a2a571465b21d5dbc41f8f46f1e460136604ccfd3bd69cb833d3a22703",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/historical_training_commands.sh"
+  },
+  "training_logs/hz1000.log": {
+    "original_sha256": "c60ccd35f0b429dcb66343a3add7aef4579e6454e6af6de42de3e212fdbe715a",
+    "published_sha256": "8865d13c2545ad7543659bdbbb31ee45a11a383c31871d75a7b524c8a0b5c2ca",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz1000.log"
+  },
+  "training_logs/hz1000/emg2qwerty.log": {
+    "original_sha256": "6246e3bc8c0913fdfbe1529b8de210bcf90dedb4be39841d63a62fd879147be5",
+    "published_sha256": "0438989db6577506b5f09ec39bc9c17a2c745044e1b2880789eb340363dd2aa8",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz1000/emg2qwerty.log"
+  },
+  "training_logs/hz1000/hparams.yaml": {
+    "original_sha256": "0009d2a506e321a2da5ae3662309b1cfd8516719839098de95bd25b77fd25bc7",
+    "published_sha256": "0009d2a506e321a2da5ae3662309b1cfd8516719839098de95bd25b77fd25bc7",
+    "source": "Part-E-Results (2).zip::Part-E-Results/batchnorm-1501.dFFtcP/hz1000/lightning_logs/version_0/hparams.yaml"
+  },
+  "training_logs/hz1000/hydra_configs/config.yaml": {
+    "original_sha256": "2c97e0ed635795e7152e7f17f0e63ac8b656e3e903842fca3ba41281061c4806",
+    "published_sha256": "2c97e0ed635795e7152e7f17f0e63ac8b656e3e903842fca3ba41281061c4806",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz1000/hydra_configs/config.yaml"
+  },
+  "training_logs/hz1000/hydra_configs/hydra.yaml": {
+    "original_sha256": "8462502e65f16a2596b5b5b0c6c2b3c326a9e561869d74a4275bf03d72c65111",
+    "published_sha256": "095c408d5e9b54b9f52ad8329eb9c968c4ee693842c0c0f55f8b9f2585ee86f8",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz1000/hydra_configs/hydra.yaml"
+  },
+  "training_logs/hz1000/hydra_configs/overrides.yaml": {
+    "original_sha256": "2996be10b2c48f0f0c60fab079224f7fa2bc552d86c2410f9243f3011515664c",
+    "published_sha256": "2996be10b2c48f0f0c60fab079224f7fa2bc552d86c2410f9243f3011515664c",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz1000/hydra_configs/overrides.yaml"
+  },
+  "training_logs/hz1000/resolved.yaml": {
+    "original_sha256": "87b686e28eb26aabc9d85436a4c6c4486f29b61bea40bdabb182329e57211568",
+    "published_sha256": "cf9859ef86fd8c22d3c5c0d693679bb48d2c0b8e31277ff30d2b68760db41934",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz1000/resolved.yaml"
+  },
+  "training_logs/hz250.log": {
+    "original_sha256": "a27f098809e08505608786945e3f86c132d1905bfd8282540c3ba2fdf20e8a7e",
+    "published_sha256": "f9cc26abdd63b26cc2d6b2de4c6a83b033472c42fbc1b5522c7c241618af98bd",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz250.log"
+  },
+  "training_logs/hz250/emg2qwerty.log": {
+    "original_sha256": "6e0a3aebdf951b37adbe18a17c9f2533bf986542fced7eff4c1a60a9db497f62",
+    "published_sha256": "c99b05d33115eb64f87583e51013a4ed329bb90402818deed88766f81bd5504a",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz250/emg2qwerty.log"
+  },
+  "training_logs/hz250/hparams.yaml": {
+    "original_sha256": "973e78a4f6ddb0e8ae9c0eb3a3430fc4be0ef05eeb4e68cc0b853879e930958e",
+    "published_sha256": "973e78a4f6ddb0e8ae9c0eb3a3430fc4be0ef05eeb4e68cc0b853879e930958e",
+    "source": "Part-E-Results (2).zip::Part-E-Results/batchnorm-1501.dFFtcP/hz250/lightning_logs/version_0/hparams.yaml"
+  },
+  "training_logs/hz250/hydra_configs/config.yaml": {
+    "original_sha256": "0ced69acc6f63208b421437e257df003ba995ec69c510c8aad5bea602b08f8c9",
+    "published_sha256": "0ced69acc6f63208b421437e257df003ba995ec69c510c8aad5bea602b08f8c9",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz250/hydra_configs/config.yaml"
+  },
+  "training_logs/hz250/hydra_configs/hydra.yaml": {
+    "original_sha256": "caf6ad467cba7b71c8777205d7311c83dbe2d4890793025e43f94fc53145b5dd",
+    "published_sha256": "0f56fa948690a3368cda54fee4ccc217b09c54da1115c56c2789390c6099d31b",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz250/hydra_configs/hydra.yaml"
+  },
+  "training_logs/hz250/hydra_configs/overrides.yaml": {
+    "original_sha256": "e27c6cd9ad29b257e8b3a1de7d97ae799d76f70c84e78e89f4f895a515e1f5a7",
+    "published_sha256": "e27c6cd9ad29b257e8b3a1de7d97ae799d76f70c84e78e89f4f895a515e1f5a7",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz250/hydra_configs/overrides.yaml"
+  },
+  "training_logs/hz250/resolved.yaml": {
+    "original_sha256": "87902b63eb4ef8fd4b040ccf9cbb47572168246189e9894231af57787d1a3195",
+    "published_sha256": "c83548418f5d2314aa20e46c904d800d14b7b54c96029e51e580f3bb27a90b16",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz250/resolved.yaml"
+  },
+  "training_logs/hz500.log": {
+    "original_sha256": "87a00a92adf2d450710bb73fac52fe1babb5a30b0b80b95eabecdc2fa47cc152",
+    "published_sha256": "73850f54f90112fa1ea43ef64894998e3ab93f693dad7fd7470ee98c95e1951b",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz500.log"
+  },
+  "training_logs/hz500/emg2qwerty.log": {
+    "original_sha256": "e8020a96afdbdeb2259b688cc405b8db8b366975110188ed1e30b4d3f7aaec1a",
+    "published_sha256": "0265f5b6bd9ade48117dfc3e0026f2cdc390b0f901c7dc2b7c2218e989d24950",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz500/emg2qwerty.log"
+  },
+  "training_logs/hz500/hparams.yaml": {
+    "original_sha256": "4d04597a62a625a0588aa40faf8c7e4ad0d499d881784f1149e606fa5a2e34f9",
+    "published_sha256": "4d04597a62a625a0588aa40faf8c7e4ad0d499d881784f1149e606fa5a2e34f9",
+    "source": "Part-E-Results (2).zip::Part-E-Results/batchnorm-1501.dFFtcP/hz500/lightning_logs/version_0/hparams.yaml"
+  },
+  "training_logs/hz500/hydra_configs/config.yaml": {
+    "original_sha256": "58e012091684c6e46cd64980a949ab1de52831d32ef338075c5f90b13c2183a2",
+    "published_sha256": "58e012091684c6e46cd64980a949ab1de52831d32ef338075c5f90b13c2183a2",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz500/hydra_configs/config.yaml"
+  },
+  "training_logs/hz500/hydra_configs/hydra.yaml": {
+    "original_sha256": "ca5f99b2a1fe14e5ecd0ea3904fe423423bf303f5befba5610812ded94044ce1",
+    "published_sha256": "3fb5adbc49ce9d4a6a001a4e6886a02d35562bb505213a5267afe3d37f28a5ca",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz500/hydra_configs/hydra.yaml"
+  },
+  "training_logs/hz500/hydra_configs/overrides.yaml": {
+    "original_sha256": "7b047b641885135339cc786515d499834b5c5b43988701948e475eeca01a48e4",
+    "published_sha256": "7b047b641885135339cc786515d499834b5c5b43988701948e475eeca01a48e4",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz500/hydra_configs/overrides.yaml"
+  },
+  "training_logs/hz500/resolved.yaml": {
+    "original_sha256": "d5a6eaf70064a646840183d48123dbe6111e893c87e01103f3d31e57021e1610",
+    "published_sha256": "e10df2b8627dd24a5fbb09d60978486d0a598fe96637c9339462f84bfda04142",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/hz500/resolved.yaml"
+  },
+  "training_logs/status.log": {
+    "original_sha256": "79b01f570ec68d42403f43682351788b1d73eaeb8a8fca4fd3757c2d1331cdf1",
+    "published_sha256": "79b01f570ec68d42403f43682351788b1d73eaeb8a8fca4fd3757c2d1331cdf1",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/status.log"
+  },
+  "training_logs/verification.log": {
+    "original_sha256": "b0c0fb3f57f2fb365ae0a10c352ad6c3fb4c6ae19aa6cbe22b0361d5e3474763",
+    "published_sha256": "a06ee849a561dc5d8a690f39ebeef0cfb39a19f79c188b155b163444c2f7472c",
+    "source": "ECE247A_Part_E_Final_Deliverables_v2/evidence/training_logs/verification.log"
+  }
+}

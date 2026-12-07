@@ -1,0 +1,26 @@
+...............................................................          [100%]
+=============================== warnings summary ===============================
+emg2qwerty/tests/acm_rsg_test.py::test_planned_configs_run_end_to_end[overrides0-33]
+  /path/to/part-e-workspace/venv/lib/python3.10/site-packages/lightning_lite/__init__.py:29: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    __import__("pkg_resources").declare_namespace(__name__)
+
+emg2qwerty/tests/acm_rsg_test.py::test_planned_configs_run_end_to_end[overrides0-33]
+  /path/to/part-e-workspace/venv/lib/python3.10/site-packages/lightning_lite/__init__.py:29: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('lightning_lite')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    __import__("pkg_resources").declare_namespace(__name__)
+
+emg2qwerty/tests/acm_rsg_test.py::test_planned_configs_run_end_to_end[overrides0-33]
+  /path/to/part-e-workspace/venv/lib/python3.10/site-packages/pytorch_lightning/__init__.py:45: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('pytorch_lightning')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    __import__("pkg_resources").declare_namespace(__name__)
+
+emg2qwerty/tests/decoder_test.py::test_logsumexp
+  /path/to/part-e-workspace/source/emg2qwerty/tests/decoder_test.py:26: RuntimeWarning: invalid value encountered in scalar subtract
+    absdiff = abs(actual - expected)
+
+emg2qwerty/tests/part_e_test.py::SamplingRateIntegrationTest::test_course_data_label_alignment_and_cpu_ctc
+  /path/to/part-e-workspace/venv/lib/python3.10/site-packages/pytorch_lightning/core/module.py:377: UserWarning: You are trying to `self.log()` but the `self.trainer` reference is not registered on the model yet. This is most likely because the model hasn't been passed to the `Trainer`
+    rank_zero_warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+63 passed, 5 warnings in 13.94s

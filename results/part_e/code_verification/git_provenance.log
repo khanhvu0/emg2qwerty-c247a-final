@@ -1,0 +1,22 @@
+060132200e6ce7e6663cf74ec9d89ac894997162 refs/heads/main
+060132200e6ce7e6663cf74ec9d89ac894997162 refs/remotes/origin/HEAD
+060132200e6ce7e6663cf74ec9d89ac894997162 refs/remotes/origin/main
+dc75b40b08e115a3b09f5bd5cd63d34a2ecad3df refs/remotes/origin/part-e-sampling-rate
+060132200e6ce7e6663cf74ec9d89ac894997162 HEAD
+0601322 Add part (b) results: metrics, curves, drift and dropout analysis
+## main...origin/main
+## main...origin/main
+ A config/experiment/part_e.yaml
+ A emg2qwerty/tests/part_e_test.py
+ M emg2qwerty/train.py
+ M emg2qwerty/transforms.py
+commit
+
+Recovered checkout branch metadata from original archive
+ref: refs/heads/part-e-sampling-rate
+dc75b40b08e115a3b09f5bd5cd63d34a2ecad3df
+
+Comparison with archived branch commit
+ config/experiment/part_e.yaml   |  46 +++++++++++
+ emg2qwerty/tests/part_e_test.py | 179 ++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 225 insertions(+)
