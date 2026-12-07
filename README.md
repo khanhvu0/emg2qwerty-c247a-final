@@ -48,6 +48,10 @@ bash scripts/partb/run_all.sh
 
 Results land in `results/partb/` (CSVs and figures). Checkpoints and logs stay in `logs/partb/`, which is gitignored.
 
+### Part (e) sampling rate and acquisition efficiency
+
+Part E compares 1,000, 500, and 250 Hz BatchNorm TDSConv models with the historical 2,000 Hz Part B reference. See the [reproduction guide](docs/part-e.md) for the official split, training and frozen evaluation commands, and manuscript-to-artifact mapping. The [archived results](results/part_e/README.md) include the epoch data, final held-out metrics, figures, configurations, and verification records.
+
 # emg2qwerty
 [ [`Paper`](https://arxiv.org/abs/2410.20081) ] [ [`Dataset`](https://fb-ctrl-oss.s3.amazonaws.com/emg2qwerty/emg2qwerty-data-2021-08.tar.gz) ] [ [`Blog`](https://ai.meta.com/blog/open-sourcing-surface-electromyography-datasets-neurips-2024/) ] [ [`BibTeX`](#citing-emg2qwerty) ]
 
