@@ -22,6 +22,7 @@ from emg2qwerty.charset import charset
 from emg2qwerty.data import LabelData, WindowedEMGDataset
 from emg2qwerty.metrics import CharacterErrorRates
 from emg2qwerty.modules import (
+    CNNGRUEncoder,
     GRUEncoder,
     MultiBandRotationInvariantMLP,
     RollingTimeNorm,
@@ -157,6 +158,10 @@ class TDSConvCTCModule(pl.LightningModule):
         rtn_eps: float = 0.1,
         gru_hidden_size: int | None = None,
         gru_num_layers: int = 1,
+        cnn_gru_hidden_size: int | None = None,
+        cnn_gru_channels: int = 768,
+        cnn_gru_kernel_size: int = 5,
+        cnn_gru_num_layers: int = 1,
     ) -> None:
         super().__init__()
         self.save_hyperparameters()
@@ -179,12 +184,31 @@ class TDSConvCTCModule(pl.LightningModule):
         )
 
         encoder: nn.Module
-        if gru_hidden_size is None:
-            encoder = TDSConvEncoder(num_features, block_channels, kernel_width)
-            encoder_features = num_features
-        else:
-            encoder = GRUEncoder(num_features, gru_hidden_size, gru_num_layers)
+
+        if gru_hidden_size is not None and cnn_gru_hidden_size is not None:
+            raise ValueError("Select only one recurrent encoder")
+
+        if cnn_gru_hidden_size is not None:
+            encoder = CNNGRUEncoder(
+                num_features=num_features,
+                cnn_channels=cnn_gru_channels,
+                cnn_kernel_size=cnn_gru_kernel_size,
+                hidden_size=cnn_gru_hidden_size,
+                num_layers=cnn_gru_num_layers,
+            )
+            encoder_features = cnn_gru_hidden_size
+
+        elif gru_hidden_size is not None:
+            encoder = GRUEncoder(
+                num_features, gru_hidden_size, gru_num_layers
+            )
             encoder_features = gru_hidden_size
+
+        else:
+            encoder = TDSConvEncoder(
+                num_features, block_channels, kernel_width
+            )
+            encoder_features = num_features
 
         # Model
         # inputs: (T, N, bands=2, electrode_channels=16, freq)

@@ -338,3 +338,49 @@ class GRUEncoder(nn.Module):
         # CTC needs the output at every frame, so we discard the final state.
         outputs, _ = self.gru(inputs)
         return outputs  # (T, N, hidden_size)
+
+
+class CNNGRUEncoder(nn.Module):
+    """Extract local temporal features before recurrent encoding."""
+
+    def __init__(
+        self,
+        num_features: int,
+        cnn_channels: int,
+        cnn_kernel_size: int,
+        hidden_size: int,
+        num_layers: int = 1,
+    ) -> None:
+        super().__init__()
+
+        self.cnn = nn.Sequential(
+            nn.Conv1d(
+                in_channels=num_features,
+                out_channels=cnn_channels,
+                kernel_size=cnn_kernel_size,
+                stride=1,
+                padding=0,
+            ),
+            nn.ReLU(),
+        )
+
+        self.gru = nn.GRU(
+            input_size=cnn_channels,
+            hidden_size=hidden_size,
+            num_layers=num_layers,
+        )
+
+    def forward(self, inputs: torch.Tensor) -> torch.Tensor:
+        # (T, N, F) -> (N, F, T)
+        features = inputs.permute(1, 2, 0)
+
+        # Extract local temporal features.
+        features = self.cnn(features)
+
+        # (N, C, T_out) -> (T_out, N, C)
+        features = features.permute(2, 0, 1).contiguous()
+
+        # Model sequential temporal dependencies.
+        outputs, _ = self.gru(features)
+
+        return outputs
