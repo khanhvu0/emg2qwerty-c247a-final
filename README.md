@@ -1,58 +1,49 @@
-# C147/247 Final Project
-### Fall 2026 
+# ECE247A final project
 
-This course project is built upon the emg2qwerty work from Meta. The first section of this README provides some guidance for working with the repo and contains a running list of FAQs. **Note that the rest of the README is from the original repo and we encourage you to take a look at their work.**
+Fall 2026 · UCLA · George Babik, Vishwanath Durgam, Lincoln Lam, and Khanh Vu
 
-## Guiding Tips + FAQs
-_Last updated 2/13/2025_
-- Read through the Project Guidelines to ensure that you have a clear understanding of what we expect
-- Familiarize yourself with the prediction task and get a high-level understanding of their base architecture (it would be beneficial to read about CTC loss)
-- Get comfortable with the codebase
-  - ```lightning.py``` + ```modules.py``` - where most of your model architecture development will take place
-  - ```data.py``` - defines PyTorch dataset (likely will not need to touch this much)
-  - ```transforms.py``` - implement more data transforms and other preprocessing techniques
-  - ```config/*.yaml``` - modify model hyperparameters and PyTorch Lightning training configuration
-    - **Q: How do we update these configuration files?** A: Note the structure of YAML files include basic key-value pairs (i.e. ```<key>: <value>```) and hierarchical structure. So, for instance, if we wanted to update the ```mlp_features``` hyperparameter of the ```TDSConvCTCModule```, we would change the value at line 5 of ```config/model/tds_conv_ctc.yaml``` (under ```module```). _Read more details [here](https://pytorch-lightning.readthedocs.io/en/1.3.8/common/lightning_cli.html)._
-    - **Q: Where do we configure data splitting?** A: Refer to ```config/user/single_user.yaml```. Be careful with your edits, so that you don't accidentally move the test data into your training set.
+This submission compares temporal architectures, input representations, and acquisition rates for surface-EMG keystroke recognition. All reported experiments use the official split for subject `89335547` (16 train, one validation, one held-out session). The shared reference is a 2,000 Hz BatchNorm TDSConv-CTC model. The main comparisons use 40 epochs, seed 1501, Adam with warmup and cosine annealing, greedy CTC decoding, and minimum validation CER for checkpoint selection.
 
-## Our group's setup
+## Code and evidence
 
-Shared settings for every run: subject 89335547 with the official splits, 40 epochs, seed 1501, greedy decoding. `config/base.yaml` defaults to 150 epochs, so always pass `trainer.max_epochs=40`.
+| Direction | Source | Reproduction and manuscript evidence |
+| --- | --- | --- |
+| **A · Temporal architectures** | Lincoln Lam’s `gru` branch (`0dd8ad8`, `1975cad`, `42662d8`), Vishwanath Durgam’s `cnn-gru` branch (`6769fff`, `14633a9`), and Part A integration PR [#2](https://github.com/khanhvu0/emg2qwerty-c247a-final/pull/2) (`452a53f`) | [Part A guide](docs/part-a.md) and [original CER and learning curves](results/parta/). The guide includes the manuscript’s GRU windowing results and tracks the missing raw output. |
+| **B · Representation and robustness** | Khanh Vu’s `0470a04` (RTN), `bcda652` (ACM and RSG), `8d2f3e2` (analysis and run scripts), and `0601322` (results) | [Part B guide](docs/part-b.md) and [original seed-1501 CSVs and figures](results/partb/). The guide identifies the missing seed-1502 outputs. |
+| **E · Sampling rate and acquisition** | George Babik’s `part-e-sampling-rate` branch at `dc75b40`, integrated on `main` by `eb8e0d8`, `3faac54`, and `dba121c` | [Part E guide](docs/part-e.md) and [archive index](results/part_e/README.md). The archive includes the training records, final held-out evaluation, error counts, settings, verification logs, and figures. |
 
-### Environment (GCP L4 VM, Ubuntu 22.04 Deep Learning image)
-
-```shell
-sudo apt-get install -y python3.10-venv python3.10-dev build-essential cmake tmux
-python3 -m venv ~/.venv && source ~/.venv/bin/activate
-pip install -r requirements.txt && pip install -e . && pip install matplotlib
-pytest -q emg2qwerty/tests
+```text
+config/             Hydra presets, data splits, and shared defaults
+emg2qwerty/         Training, data, model, transforms, and tests
+scripts/            Part A plotting and windowing, Part B analysis, Part E reproduction
+results/
+  parta/            Original GRU, CNN+GRU, and shared TDSConv results
+  partb/            Original representation, drift, and dropout results
+  part_e/           Original sampling-rate records and evaluation evidence
+docs/               Reproduction guides and submission verification
 ```
 
-`python3.10-dev` is required: kenlm compiles a C++ extension, and `emg2qwerty.decoder` imports kenlm even for greedy decoding. Put the 18 session `.hdf5` files from the course Box folder in `data/`.
+## Environment and external inputs
 
-### Part (b) options (SplashNet tricks)
+Use Linux with Python 3.10 and a C++ toolchain for KenLM. The historical GPU experiments used an NVIDIA L4. From the extracted directory or checkout:
 
-Each default reproduces the baseline.
-
-| Option | Values | What it does |
-|---|---|---|
-| `module.norm` | `batchnorm` (default), `rtn` | Rolling Time Normalization: causal per-feature z-score with a 125-frame warm-up, in place of BatchNorm |
-| `specaug.freq_mask_mode` | `specaug` (default), `acm` | Aggressive Channel Masking in place of SpecAugment's frequency masks. Time masks are kept |
-| `logspec.freq_bands` | `full` (default, 33 bins), `rsg6` | Reduced Spectral Granularity: power summed into 6 log-spaced bands, then log. Also pass `module.in_features=96` |
-
-Reproduce all part (b) runs, figures and tables (about 2 hours on one L4):
-
-```shell
-bash scripts/partb/run_all.sh
+```bash
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install -e . matplotlib
+python -m pytest -q -rs emg2qwerty/tests
 ```
 
-Results land in `results/partb/` (CSVs and figures). Checkpoints and logs stay in `logs/partb/`, which is gitignored.
+Install the Python development headers and CMake before building KenLM. The decoder imports KenLM even when using greedy decoding. The command above runs the existing unit tests and skips the optional real-recording test by default. See the [submission verification record](docs/submission-verification.md) for the checks run for this branch. Historical test reports are cited in the relevant research guides.
 
-### Part (e) sampling rate and acquisition efficiency
+Obtain the course-provided recording archive for subject `89335547` separately. Place its 18 HDF5 sessions directly in `data/` with the original basenames from [the split](config/user/single_user.yaml). To reproduce model scores from saved weights, use each contributor’s selected experiment checkpoint and its original settings. The guides list the exact known checkpoint names and evidence gaps. Train-from-scratch instructions use the same split and model configuration.
 
-Part E compares 1,000, 500, and 250 Hz BatchNorm TDSConv models with the historical 2,000 Hz Part B reference. See the [reproduction guide](docs/part-e.md) for the official split, training and frozen evaluation commands, and manuscript-to-artifact mapping. The [archived results](results/part_e/README.md) include the epoch data, final held-out metrics, figures, configurations, and verification records.
+The submission ZIP omits `models/`, which contains upstream example checkpoint pointers and the large optional beam-search language model. Use the original upstream assets only for the upstream examples below. The research runs use greedy decoding. The ZIP also omits recordings, experimental weights, local environments, caches, and credentials. It includes the small ARPA fixture used by the decoder unit tests.
 
-# emg2qwerty
+The source branch starts at `main` commit `dba121c` and includes the Part A PR history and Lincoln’s newer windowing commit. All Part B and E archived outputs were retained. The existing Part A PR and the separate KenLM CI PR [#1](https://github.com/khanhvu0/emg2qwerty-c247a-final/pull/1) provide historical context.
+
+# Upstream emg2qwerty reference
 [ [`Paper`](https://arxiv.org/abs/2410.20081) ] [ [`Dataset`](https://fb-ctrl-oss.s3.amazonaws.com/emg2qwerty/emg2qwerty-data-2021-08.tar.gz) ] [ [`Blog`](https://ai.meta.com/blog/open-sourcing-surface-electromyography-datasets-neurips-2024/) ] [ [`BibTeX`](#citing-emg2qwerty) ]
 
 A dataset of surface electromyography (sEMG) recordings while touch typing on a QWERTY keyboard with ground-truth, benchmarks and baselines.
