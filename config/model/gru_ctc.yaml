@@ -1,0 +1,8 @@
+# @package _global_
+defaults:
+  - tds_conv_ctc
+  - _self_
+
+module:
+  gru_hidden_size: 768  # Match the feature width of the TDS encoder.
+  gru_num_layers: 1
