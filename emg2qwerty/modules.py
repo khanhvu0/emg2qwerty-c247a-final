@@ -323,3 +323,18 @@ class TDSConvEncoder(nn.Module):
 
     def forward(self, inputs: torch.Tensor) -> torch.Tensor:
         return self.tds_conv_blocks(inputs)  # (T, N, num_features)
+
+
+class GRUEncoder(nn.Module):
+    """Read frames in time order and return one hidden vector per frame."""
+
+    def __init__(self, num_features: int, hidden_size: int, num_layers: int) -> None:
+        super().__init__()
+        self.gru = nn.GRU(
+            input_size=num_features, hidden_size=hidden_size, num_layers=num_layers
+        )
+
+    def forward(self, inputs: torch.Tensor) -> torch.Tensor:
+        # CTC needs the output at every frame, so we discard the final state.
+        outputs, _ = self.gru(inputs)
+        return outputs  # (T, N, hidden_size)
