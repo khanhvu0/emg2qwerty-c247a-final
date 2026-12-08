@@ -1,0 +1,10 @@
+# @package _global_
+defaults:
+  - tds_conv_ctc
+  - _self_
+
+module:
+  cnn_gru_hidden_size: 768
+  cnn_gru_channels: 768
+  cnn_gru_kernel_size: 5
+  cnn_gru_num_layers: 1
