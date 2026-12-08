@@ -55,4 +55,3 @@ Run the complete regression suite:
 python -m pytest -q -rs
 
 Local integration results: 64 passed, 1 skipped, 0 failed. The skipped Part E test requires access to the course dataset.
-
