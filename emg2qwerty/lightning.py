@@ -176,18 +176,12 @@ class TDSConvCTCModule(pl.LightningModule):
         }
         assert norm in spec_norms, f"norm must be one of {list(spec_norms)}"
 
-        spectrogram_norm = spec_norms[norm]()
-        wrist_mlp = MultiBandRotationInvariantMLP(
-            in_features=in_features,
-            mlp_features=mlp_features,
-            num_bands=self.NUM_BANDS,
-        )
-
-        encoder: nn.Module
-
         if gru_hidden_size is not None and cnn_gru_hidden_size is not None:
             raise ValueError("Select only one recurrent encoder")
 
+        # The original CNN+GRU run initialized its encoder before the frontend.
+        # TDSConv and GRU initialized theirs after it.
+        encoder: nn.Module
         if cnn_gru_hidden_size is not None:
             encoder = CNNGRUEncoder(
                 num_features=num_features,
@@ -198,13 +192,20 @@ class TDSConvCTCModule(pl.LightningModule):
             )
             encoder_features = cnn_gru_hidden_size
 
-        elif gru_hidden_size is not None:
+        spectrogram_norm = spec_norms[norm]()
+        wrist_mlp = MultiBandRotationInvariantMLP(
+            in_features=in_features,
+            mlp_features=mlp_features,
+            num_bands=self.NUM_BANDS,
+        )
+
+        if gru_hidden_size is not None:
             encoder = GRUEncoder(
                 num_features, gru_hidden_size, gru_num_layers
             )
             encoder_features = gru_hidden_size
 
-        else:
+        elif cnn_gru_hidden_size is None:
             encoder = TDSConvEncoder(
                 num_features, block_channels, kernel_width
             )
@@ -254,8 +255,9 @@ class TDSConvCTCModule(pl.LightningModule):
 
         emissions = self.forward(inputs)
 
-        # TDS trims a fixed number of frames. GRU keeps one output per input
-        # frame. Both have stride 1, so subtract the same amount for each item.
+        # The stride-1 TDS and CNN+GRU encoders trim a fixed number of frames.
+        # GRU keeps one output per frame. Subtract the corresponding trim
+        # from each input length before computing CTC loss.
         T_diff = inputs.shape[0] - emissions.shape[0]
         emission_lengths = input_lengths - T_diff
 
