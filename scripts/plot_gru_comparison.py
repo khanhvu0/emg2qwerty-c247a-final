@@ -58,6 +58,33 @@ def read_gru_curve(run_dir):
     ]
 
 
+def read_cnn_gru_curve(path):
+    with path.open(newline="") as file:
+        rows = sorted(csv.DictReader(file), key=lambda row: int(row["epoch"]))
+    if [int(row["epoch"]) for row in rows] != list(range(1, 41)):
+        raise ValueError("Expected CNN+GRU CSV epochs 1 through 40, once each.")
+    # The exported CNN+GRU CSV starts at 1; the other curves start at 0.
+    return [
+        {"run": "cnn_gru", "epoch": int(row["epoch"]) - 1, "val_CER": row["val/CER"]}
+        for row in rows
+    ]
+
+
+def read_cnn_gru_final(path):
+    with path.open(newline="") as file:
+        rows = list(csv.DictReader(file))
+    if sorted(row["split"] for row in rows) != ["test", "val"]:
+        raise ValueError("Expected one CNN+GRU result for each of val and test.")
+    return [
+        {
+            "run": "cnn_gru",
+            "split": row["split"],
+            **{key: row[key] for key in (*METRICS, "best_checkpoint")},
+        }
+        for row in rows
+    ]
+
+
 def write_csv(path, fields, rows):
     with path.open("w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=fields)
@@ -70,22 +97,31 @@ def main():
     parser.add_argument("run_dir", type=Path)
     parser.add_argument("console_log", type=Path)
     parser.add_argument("--output", type=Path, default=Path("results/parta"))
+    parser.add_argument("--cnn-gru-curves", type=Path, help="Optional CNN+GRU epoch CSV.")
+    parser.add_argument("--cnn-gru-final", type=Path, help="Optional CNN+GRU final metrics CSV.")
     args = parser.parse_args()
 
     final = read_baseline("final.csv") + read_gru_metrics(args.console_log)
     curves = read_baseline("curves.csv") + read_gru_curve(args.run_dir)
+    if args.cnn_gru_curves is not None:
+        curves += read_cnn_gru_curve(args.cnn_gru_curves)
+    if args.cnn_gru_final is not None:
+        final += read_cnn_gru_final(args.cnn_gru_final)
     args.output.mkdir(parents=True, exist_ok=True)
     write_csv(args.output / "final.csv", ["run", "split", *METRICS, "best_checkpoint"], final)
     write_csv(args.output / "curves.csv", ["run", "epoch", "val_CER"], curves)
 
-    names = {"batchnorm": "TDS baseline", "gru": "GRU"}
+    names = {"batchnorm": "TDS baseline", "gru": "GRU", "cnn_gru": "CNN+GRU"}
+    colors = {"batchnorm": "tab:blue", "gru": "tab:orange", "cnn_gru": "tab:green"}
     fig, (full, late) = plt.subplots(1, 2, figsize=(9, 3.6), layout="constrained")
     for run, name in names.items():
         rows = [row for row in curves if row["run"] == run]
+        if not rows:
+            continue
         epochs = [int(row["epoch"]) for row in rows]
         values = [float(row["val_CER"]) for row in rows]
-        full.plot(epochs, values, label=name)
-        late.plot(epochs[10:], values[10:], label=name)
+        full.plot(epochs, values, label=name, color=colors[run])
+        late.plot(epochs[10:], values[10:], label=name, color=colors[run])
     full.axvspan(0, 9.5, color="0.92", label="Warmup")
     full.set_title("All 40 epochs")
     late.set_title("After warmup")
@@ -99,7 +135,9 @@ def main():
     for ax, split in zip(axes, ("val", "test")):
         rows = [row for row in final if row["split"] == split]
         bars = ax.bar(
-            [names[row["run"]] for row in rows], [float(row["CER"]) for row in rows]
+            [names[row["run"]] for row in rows],
+            [float(row["CER"]) for row in rows],
+            color=[colors[row["run"]] for row in rows],
         )
         ax.bar_label(bars, fmt="%.2f%%", padding=3)
         ax.margins(y=0.15)
